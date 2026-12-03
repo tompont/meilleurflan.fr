@@ -32,7 +32,7 @@ PAGES = [
     dict(slug='recette-flan-patissier', short='Recette du flan pâtissier', teaser='La méthode pas à pas, et les erreurs à éviter.', kind='Recette'),
     dict(slug='conservation-flan', short='Combien de temps se conserve un flan ?', teaser='Frigo, congélation, transport : les bons réflexes.', kind='Guide'),
     dict(slug='flan-far-clafoutis-difference', short='Flan, far, clafoutis : les différences', teaser='Quatre desserts cousins, quatre façons de faire.', kind='Guide'),
-    dict(slug='savoir-si-flan-cuit', short='Savoir si un flan est cuit', teaser='Tremblement, lame, couleur : les 5 signes.', kind='Guide', legacy=True),
+    dict(slug='savoir-si-flan-cuit', short='Savoir si un flan est cuit', teaser='Tremblement, lame, couleur : les 5 signes.', kind='Guide', legacy=True, rel=['recette-flan-patissier', 'conservation-flan', 'guide-flan-patissier']),
     dict(slug='difference-flan-flan-patissier', short='Flan ou flan pâtissier ?', teaser='Pâte, amidon, cuisson : ce qui les distingue.', kind='Guide', legacy=True),
     dict(slug='guide-flan-patissier', short='Reconnaître un bon flan', teaser='Appareil, pâte, vanille, caramel : les critères.', kind='Guide', legacy=True),
     dict(slug='faq', short='Questions fréquentes', teaser='Le classement, les votes, les photos et le flan.', kind='FAQ'),
@@ -43,6 +43,18 @@ EMOJI = re.compile('[\U0001F300-\U0001FAFF\u2300-\u23FF\u2600-\u27BF\uFE0F]\\s?'
 
 
 def related(slug, n=3):
+    rel = BY_SLUG[slug].get('rel')
+    if rel:
+        picks = [BY_SLUG[r] for r in rel]
+        cards = '\n'.join(
+            f'      <a href="/{p["slug"]}" class="related-card"><strong>{html.escape(p["short"])}</strong><span>{html.escape(p["teaser"])}</span></a>'
+            for p in picks)
+        return f"""  <nav class="related" aria-label="À lire aussi">
+    <span class="related-label">À lire aussi</span>
+    <div class="related-grid">
+{cards}
+    </div>
+  </nav>"""
     order = [p for p in PAGES if p['slug'] != slug]
     i = next(k for k, p in enumerate(PAGES) if p['slug'] == slug)
     picks = (order[i:] + order[:i])[:n]

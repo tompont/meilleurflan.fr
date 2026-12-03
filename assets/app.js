@@ -258,7 +258,7 @@ let heroKey = '', heroCities = [], heroI = 0, heroTimer = null;
 
 function renderHero() {
   document.title = S.city === 'all'
-    ? 'MeilleurFlan.fr — Le classement des meilleurs flans pâtissiers de France'
+    ? 'Meilleur flan pâtissier : le classement par ville | MeilleurFlan'
     : `Meilleur flan à ${S.city} — le classement MeilleurFlan.fr`;
   if (!S.loaded) return;
   const withPhoto = cityList().filter((c) => cityPhoto(c.name, 10, 10));
