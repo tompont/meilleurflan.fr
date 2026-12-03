@@ -283,7 +283,7 @@ function buildHero() {
   if (!words.length) {
     title.innerHTML = 'Le meilleur flan de France<span class="hero-sub">Ajoute le premier.</span>';
   } else {
-    const city = words.map((c, k) => `<span class="hero-city ${k ? 'is-out is-next' : ''}" data-city="${esc(c)}">${cityPhoto(c, 120, 120) ? `<img src="${cityPhoto(c, 120, 120)}" alt="">` : ''}${esc(c)}</span>`).join('');
+    const city = words.map((c, k) => `<span class="hero-city ${k ? 'is-out is-next' : ''}" style="--tag:${tintOf(c).bg}" data-city="${esc(c)}">${esc(c)}</span>`).join('');
     const top = words.map((c, k) => {
       const f = topOf(c);
       return `<span class="${k ? 'is-out is-next' : ''}">${f
