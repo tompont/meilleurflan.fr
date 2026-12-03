@@ -16,7 +16,7 @@ const FIREBASE_CONFIG = {
 
 // Photos : renseigner le « cloud name » et le nom du « upload preset » non signé Cloudinary.
 // Tant que ces deux valeurs sont vides, les boutons photo restent masqués.
-const CLOUDINARY = { cloud: 's7wsodrc', preset: '' };
+const CLOUDINARY = { cloud: 's7wsodrc', preset: 'meilleurflan' };
 const photosOn = () => Boolean(CLOUDINARY.cloud && CLOUDINARY.preset);
 
 const PRIX = [
