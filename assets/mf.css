@@ -5,10 +5,10 @@
 
 :root {
   /* Couleurs */
-  --mf-cream: #FFFFFF;
+  --mf-cream: #FAF7F2;
   --mf-white: #FFFFFF;
-  --mf-vanilla: #F4F4F2;
-  --mf-vanilla-soft: #F4F4F2;
+  --mf-vanilla: #F0ECE4;
+  --mf-vanilla-soft: #F0ECE4;
   --mf-gold: #F5C451;
   --mf-crust: #FFDE85;
   --mf-caramel: #F5C451;
@@ -17,10 +17,10 @@
   --mf-ink: #1F1E1C;
   --mf-ink-soft: #4A4438;
   --mf-muted: #6B675F;
-  --mf-line: #E6E4DF;
+  --mf-line: #E7E1D7;
   --mf-line-strong: #D9D6CF;
-  --mf-line-row: #F0EFEC;
-  --mf-map-bg: #F2F1EE;
+  --mf-line-row: #F1EDE6;
+  --mf-map-bg: #F3EFE8;
   --mf-berry: #E2456B;
   --mf-berry-bg: #FFE8EC;
   --mf-berry-ink: #B4334F;

@@ -252,7 +252,7 @@
 
 /* Header fixe */
 :root { --hd-h: 76px; }
-.hd-bar { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+.hd-bar { position: sticky; top: 0; z-index: 50; background: rgba(250, 247, 242, .92); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
 .hd-bar.is-scrolled { border-bottom-color: var(--mf-line); box-shadow: 0 8px 20px -18px rgba(0, 0, 0, 0.28); }
 .hd { padding-top: 14px; padding-bottom: 14px; }
 .toolbar { top: var(--hd-h); }

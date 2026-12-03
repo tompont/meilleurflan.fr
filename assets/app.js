@@ -515,7 +515,7 @@ async function loadBaseMap() {
 function pinIcon(n, on, top) {
   const size = on ? 46 : top ? 36 : 30;
   const bg = on ? '#1F1E1C' : top ? '#F5C451' : '#FFFFFF';
-  const fg = on ? '#FFFFFF' : '#1F1E1C';
+  const fg = on ? '#FAF7F2' : '#1F1E1C';
   return L.divIcon({
     className: '',
     html: `<div class="pin"><span style="width:${size}px;height:${size}px;background:${bg};color:${fg};font-size:${on ? 16 : 14}px">${n}</span><i></i></div>`,
