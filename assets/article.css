@@ -92,3 +92,10 @@
 .ft-links span:last-child { display: flex; gap: 20px; flex-wrap: wrap; }
 
 .logo, .ft-trust span, .pcard-rank, .row-rank, .polaroid figcaption, .related-label, .map-card-rank { font-weight: 800; letter-spacing: -0.03em; }
+
+/* Logo */
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.035em; color: var(--mf-ink); }
+.logo-mark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 8px; background: var(--mf-gold); transition: transform .25s var(--mf-ease-pop); }
+.logo:hover .logo-mark { transform: rotate(-6deg); }
+.logo-tld { color: #9A9183; font-weight: 600; }
+@media (max-width: 640px) { .logo-mark { width: 30px; height: 30px; } .logo-mark svg { width: 22px; height: 22px; } }

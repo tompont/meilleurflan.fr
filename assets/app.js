@@ -283,11 +283,11 @@ function buildHero() {
   if (!words.length) {
     title.innerHTML = 'Le meilleur flan de France<span class="hero-sub">Ajoute le premier.</span>';
   } else {
-    const city = words.map((c, k) => `<span class="hero-city ${k ? 'is-out is-next' : ''}" style="text-decoration-color:${tintOf(c).deep}" data-city="${esc(c)}">${esc(c)}</span>`).join('');
+    const city = words.map((c, k) => `<span class="hero-city ${k ? 'is-out is-next' : ''}" data-city="${esc(c)}">${cityPhoto(c, 120, 120) ? `<img src="${cityPhoto(c, 120, 120)}" alt="">` : ''}${esc(c)}</span>`).join('');
     const top = words.map((c, k) => {
       const f = topOf(c);
       return `<span class="${k ? 'is-out is-next' : ''}">${f
-        ? `<a href="#flan-${esc(f.id)}" data-open="${esc(f.id)}" style="text-decoration-color:${tintOf(c).deep}">${esc(f.boulangerie)}</a>`
+        ? `<a href="#flan-${esc(f.id)}" data-open="${esc(f.id)}">${esc(f.boulangerie)}</a>`
         : 'à découvrir'}</span>`;
     }).join('');
     title.innerHTML = `Le meilleur flan de <span class="rot rot-city">${city}</span><span class="hero-sub">est chez <span class="rot rot-top">${top}</span></span>`;

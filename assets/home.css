@@ -286,3 +286,16 @@ html { scroll-padding-top: calc(var(--hd-h) + 64px); }
 .polaroid.s1 { transform: rotate(3deg) scale(.96); }
 .polaroid.s2 { transform: rotate(-1deg) scale(1.02); }
 .stk-flan { transform: rotate(-4deg); }
+
+/* Logo */
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.035em; color: var(--mf-ink); }
+.logo-mark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 8px; background: var(--mf-gold); transition: transform .25s var(--mf-ease-pop); }
+.logo:hover .logo-mark { transform: rotate(-6deg); }
+.logo-tld { color: #9A9183; font-weight: 600; }
+@media (max-width: 640px) { .logo-mark { width: 30px; height: 30px; } .logo-mark svg { width: 22px; height: 22px; } }
+
+/* Titre : ville avec sa photo, sans surlignage ni soulignement */
+.hero-city { text-decoration: none !important; display: inline-flex; align-items: center; gap: .18em; }
+.hero-city img { width: .78em; height: .78em; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 .05em #FFFFFF, 0 .08em .2em rgba(0, 0, 0, .18); }
+.hero-sub a { text-decoration: none; border-bottom: 0; }
+.hero-sub a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
