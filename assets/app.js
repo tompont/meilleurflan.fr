@@ -118,7 +118,7 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('is-on'), 2600);
 }
 function confetti(x, y, n = 18) {
-  const colors = ['#F5C451', '#FBD5C4', '#E2456B', '#CFE6D4', '#D3E5F5', '#2B2A28'];
+  const colors = ['#F5C451', '#FFC4AA', '#E2456B', '#B4E0C2', '#BBD8FA', '#2B2A28'];
   for (let i = 0; i < n; i++) {
     const el = document.createElement('div');
     el.className = 'mf-confetti';
@@ -243,8 +243,8 @@ function render() {
 }
 
 const TINTS = [
-  { bg: '#FBE7B0', deep: '#E0A12B' }, { bg: '#FBD5C4', deep: '#E07B39' }, { bg: '#CFE6D4', deep: '#4E9A62' },
-  { bg: '#E6D9F2', deep: '#8A63B8' }, { bg: '#D3E5F5', deep: '#4C86BE' }, { bg: '#F9D3DE', deep: '#C9506F' }
+  { bg: '#FFDE85', deep: '#E0A12B' }, { bg: '#FFC4AA', deep: '#E07B39' }, { bg: '#B4E0C2', deep: '#4E9A62' },
+  { bg: '#D8C5F4', deep: '#8A63B8' }, { bg: '#BBD8FA', deep: '#4C86BE' }, { bg: '#FFC3D5', deep: '#C9506F' }
 ];
 const tintOf = (ville) => {
   const i = cityList().findIndex((c) => norm(c.name) === norm(ville));
@@ -405,7 +405,7 @@ function imgBlock(f, w, h) {
 const sourceTag = (f) => (f.source ? `<span class="mf-tag mf-tag--source">Repéré par ${esc(f.source)}</span>` : '');
 
 function pcard(f, i) {
-  const bg = ['#FBE7B0', '#FBD5C4', '#CFE6D4'][i] || '#F4ECDD';
+  const bg = ['#FFDE85', '#FFC4AA', '#B4E0C2'][i] || '#F4ECDD';
   const d = distLabel(f);
   const meta = [f.nom, f.appareil, pateShort(f.pate)].filter(Boolean).map(esc).join(' · ');
   const src = sourceTag(f);

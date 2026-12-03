@@ -5,7 +5,7 @@
 .add {
   position: relative; display: flex; flex-direction: column;
   width: 100%; max-width: 480px; height: min(820px, 94vh);
-  background: var(--mf-cream); border-radius: 28px; overflow: hidden;
+  background: var(--mf-cream); border-radius: 12px; overflow: hidden;
   transform: translateY(24px) scale(.98); transition: transform .3s var(--mf-ease);
 }
 .add-bg.is-open .add { transform: none; }
@@ -31,12 +31,12 @@
 .add-field input { flex: 1; min-width: 0; height: 54px; border: none; outline: none; background: transparent; font-size: 17px; font-weight: 700; }
 .add-here { align-self: flex-start; }
 
-.add-results { background: var(--mf-white); border: 1px solid var(--mf-line); border-radius: 20px; overflow: hidden; }
+.add-results { background: var(--mf-white); border: 1px solid var(--mf-line); border-radius: 12px; overflow: hidden; }
 .add-results:empty { display: none; }
 .add-result { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px; border: none; border-bottom: 1px solid var(--mf-line-row); background: var(--mf-white); text-align: left; cursor: pointer; transition: background .15s; }
 .add-result:last-child { border-bottom: none; }
 .add-result:hover { background: #FFF6E6; }
-.add-result-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--mf-vanilla-soft); }
+.add-result-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 8px; background: var(--mf-vanilla-soft); }
 .add-result.is-known .add-result-ico { background: var(--mf-gold); }
 .add-result-main { flex: 1; min-width: 0; }
 .add-result-main strong { display: block; font-size: 16px; }
@@ -51,19 +51,19 @@
 .add-manual .add-results { margin-top: 8px; }
 
 .add-exlist { display: flex; flex-direction: column; gap: 10px; }
-.add-excard { background: var(--mf-white); border: 1.5px solid #F2B66A; border-radius: 20px; padding: 14px; }
+.add-excard { background: var(--mf-white); border: 1.5px solid #F2B66A; border-radius: 12px; padding: 14px; }
 .add-excard-head { display: flex; gap: 12px; align-items: center; }
-.add-excard-thumb { flex: none; width: 60px; height: 60px; border-radius: 14px; background: var(--mf-vanilla); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.add-excard-thumb { flex: none; width: 60px; height: 60px; border-radius: 8px; background: var(--mf-vanilla); overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .add-excard-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .add-excard-thumb .mf-photo-todo { width: 100%; height: 100%; background: var(--mf-butter); }
 .add-excard strong { font-family: var(--mf-display); font-size: 18px; letter-spacing: -0.02em; }
 .add-excard small { display: block; font-size: 13px; color: var(--mf-muted); }
 .add-excard-actions { display: flex; gap: 8px; margin-top: 12px; }
-.add-excard-actions .mf-btn { flex: 1; border-radius: 14px; min-height: 48px; }
+.add-excard-actions .mf-btn { flex: 1; border-radius: 8px; min-height: 48px; }
 .add-bottom { margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
 .add-bottom--sticky { position: sticky; bottom: -24px; padding-bottom: 8px; background: linear-gradient(to top, var(--mf-cream) 75%, rgba(255, 249, 239, 0)); }
 
-.add-place { display: flex; align-items: center; gap: 10px; background: var(--mf-white); border: 1px solid var(--mf-line); border-radius: 16px; padding: 10px 12px; font-size: 14px; }
+.add-place { display: flex; align-items: center; gap: 10px; background: var(--mf-white); border: 1px solid var(--mf-line); border-radius: 8px; padding: 10px 12px; font-size: 14px; }
 .add-place span { flex: 1; min-width: 0; }
 .add-place button { border: none; background: none; font-size: 13px; font-weight: 700; color: var(--mf-caramel-deep); cursor: pointer; min-height: 32px; }
 
@@ -71,14 +71,14 @@
 .add-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .add-chips .mf-chip { min-height: 44px; border-width: 1.5px; }
 .add-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.add-opt { min-height: 52px; padding: 6px 12px; border: 1.5px solid var(--mf-line-strong); border-radius: 14px; background: var(--mf-white); text-align: left; cursor: pointer; transition: background .15s, border-color .15s, color .15s, transform .15s; }
+.add-opt { min-height: 52px; padding: 6px 12px; border: 1.5px solid var(--mf-line-strong); border-radius: 8px; background: var(--mf-white); text-align: left; cursor: pointer; transition: background .15s, border-color .15s, color .15s, transform .15s; }
 .add-opt:active { transform: scale(.98); }
 .add-opt strong { display: block; font-size: 15px; }
 .add-opt span { font-size: 12px; opacity: .75; }
 .add-opt[aria-pressed="true"] { background: var(--mf-ink); border-color: var(--mf-ink); color: var(--mf-cream); }
 
 .add-extra { display: flex; gap: 10px; align-items: stretch; }
-.add-photo { position: relative; flex: none; width: 96px; min-height: 96px; border: 1.5px dashed #E3C690; border-radius: 16px; background: var(--mf-white); overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.add-photo { position: relative; flex: none; width: 96px; min-height: 96px; border: 1.5px dashed #E3C690; border-radius: 8px; background: var(--mf-white); overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .add-photo:focus-within { outline: 3px solid var(--mf-caramel); outline-offset: 2px; }
 .add-photo-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #7A5A30; }
 .add-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -93,3 +93,5 @@
 .add-done .add-title { font-size: 32px; margin-top: 10px; }
 .add-done .add-sub { max-width: 300px; }
 .add-done-actions { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+
+.add-excard strong, .add-title { font-weight: 700; }
