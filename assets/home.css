@@ -279,3 +279,10 @@ html { scroll-padding-top: calc(var(--hd-h) + 64px); }
 
 .polaroid, .stk-votes, .stk-plus, .stk-trust, .mf-sticker { outline: 1px solid rgba(0, 0, 0, .06); }
 .ft-trust span { box-shadow: none; }
+
+/* Moins de décor : ville soulignée, collage plus calme */
+.hero-city { padding: 0; margin: 0; border-radius: 0; text-decoration: underline; text-decoration-thickness: .09em; text-underline-offset: .12em; text-decoration-skip-ink: none; }
+.polaroid.s0 { transform: rotate(-4deg) scale(.96); }
+.polaroid.s1 { transform: rotate(3deg) scale(.96); }
+.polaroid.s2 { transform: rotate(-1deg) scale(1.02); }
+.stk-flan { transform: rotate(-4deg); }

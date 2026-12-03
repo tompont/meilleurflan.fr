@@ -92,6 +92,8 @@ def page(slug, title, description, og_title, og_desc, ld, h1, meta_line, body, c
 <meta property="og:description" content="{html.escape(og_desc)}">
 <meta property="og:site_name" content="MeilleurFlan.fr">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="{SITE}/assets/flan.jpg">
+<meta name="twitter:card" content="summary_large_image">
 
 <script type="application/ld+json">
 {ld_json}

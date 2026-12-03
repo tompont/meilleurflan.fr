@@ -90,7 +90,7 @@ const prixInfo = (v) => PRIX.find((p) => p.v === v) || { v, l: v || '?', n: 99 }
 const pateShort = (v) => (PATES.find((p) => p.v === v) || { l: v || '' }).l;
 const hashNum = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
 
-const FLAN_IMG = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Flan_Parisien%2C_Ludivine_Paris%2C_Los_Angeles_20250625_151737.jpg/330px-Flan_Parisien%2C_Ludivine_Paris%2C_Los_Angeles_20250625_151737.jpg';
+const FLAN_IMG = '/assets/flan-carre.jpg';
 const ICO_CAM = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const PHOTO_TODO = `<div class="mf-photo-todo">${ICO_CAM}<span>Photo à venir</span></div>`;
 const HEART = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9.5C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 7C19.5 16.4 12 21 12 21z"/></svg>';
@@ -283,7 +283,7 @@ function buildHero() {
   if (!words.length) {
     title.innerHTML = 'Le meilleur flan de France<span class="hero-sub">Ajoute le premier.</span>';
   } else {
-    const city = words.map((c, k) => `<span class="hero-city ${k ? 'is-out is-next' : ''}" style="background:${tintOf(c).bg}" data-city="${esc(c)}">${esc(c)}</span>`).join('');
+    const city = words.map((c, k) => `<span class="hero-city ${k ? 'is-out is-next' : ''}" style="text-decoration-color:${tintOf(c).deep}" data-city="${esc(c)}">${esc(c)}</span>`).join('');
     const top = words.map((c, k) => {
       const f = topOf(c);
       return `<span class="${k ? 'is-out is-next' : ''}">${f
@@ -306,7 +306,8 @@ function placeCollage() {
   $$('#collage .polaroid').forEach((el, k) => {
     const d = (k - heroI + n) % n;
     const slot = d === 0 ? 's2' : d === 1 ? 's1' : d === 2 ? 's0' : 'is-hidden';
-    el.className = `polaroid ${slot}`;
+    el.classList.remove('s0', 's1', 's2', 'is-hidden');
+    el.classList.add(slot);
   });
 }
 
@@ -330,6 +331,7 @@ function stepHero() {
 function updateVotes() {
   const c = S.city === 'all' ? heroCities[heroI] : S.city;
   const el = $('#stk-votes');
+  if (!el) return;
   if (!c) { el.hidden = true; return; }
   const v = votesOf(c);
   el.hidden = !v;
