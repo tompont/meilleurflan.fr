@@ -103,6 +103,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);fon
     <div class="app-logo">Meilleur<em>Flan</em>.fr <span>Admin</span></div>
     <div style="display:flex;gap:8px">
       <button class="logout-btn" onclick="exportCsv()">Exporter (CSV)</button>
+      <button class="logout-btn" id="seed-btn" onclick="seedSelection()">Repartir avec la sélection</button>
       <button class="logout-btn" onclick="logout()">Déconnexion</button>
     </div>
   </div>
@@ -225,6 +226,49 @@ function renderAll(){
   renderList('list-all', allFlans, 'all');
   document.getElementById('badge-noaddr').textContent = allFlans.filter(f=>typeof f.lat!=='number').length;
   renderPhotos();
+}
+
+
+const G_FLAN='https://fr.gaultmillau.com/fr/news/en-faire-tout-un-flan';
+const SELECTION=[
+  {boulangerie:'Pâtisserie Sébastien Bouillet',nom:'Flan vanille',ville:'Lyon',quartier:'Lyon 4e',adresse:'15 place de la Croix-Rousse, 69004 Lyon',appareil:'Crémeux',pate:'Brisée et beurrée',comment:'Sans œufs, riche en crème et en vanille, cuit longuement à basse température sur pâte brisée.',source:'Gault&Millau',sourceUrl:G_FLAN},
+  {boulangerie:'Alma par Marvin Brandao',nom:'Flan vanille',ville:'Lyon',quartier:'Lyon 6e',adresse:'17 rue Bugeaud, 69006 Lyon',comment:'Le flan vanille fait partie des pièces que le guide conseille de ne pas manquer.',source:'Gault&Millau',sourceUrl:'https://fr.gaultmillau.com/fr/artisans/alma-par-marvin-brandao'},
+  {boulangerie:'Le Flanboyant',nom:'Flans du bar à flan',ville:'Lyon',quartier:'Lyon 1er',adresse:'9 rue Lanterne, 69001 Lyon',comment:'Un bar à flan avec une trentaine de recettes, du nature aux versions fruitées.',source:'Le Bonbon Lyon',sourceUrl:'https://www.lebonbon.fr/lyon/les-tops-food-et-drink/meilleurs-flans-lyon-patisserie/'},
+  {boulangerie:'Utopie',nom:'Flan coco mangue',ville:'Paris',quartier:'Paris 11e',adresse:'20 rue Jean-Pierre Timbaud, 75011 Paris',pate:'Feuilletée et croustillante',comment:'Appareil à la noix de coco sur pâte feuilletée façon croissant, avec une compotée de mangue.',source:'Gault&Millau',sourceUrl:G_FLAN},
+  {boulangerie:'Kopain',nom:'Flan au rhum',ville:'Paris',quartier:'Paris 10e',adresse:'60 rue du Faubourg Poissonnière, 75010 Paris',appareil:'Crémeux',comment:'Flan rustique très crémeux, parfumé au rhum, sur une base de gâteau basque, servi bien froid.',source:'Gault&Millau',sourceUrl:G_FLAN},
+  {boulangerie:'Paéma',nom:'Flan vanille',ville:'Marseille',quartier:'Marseille 7e',adresse:'31 avenue Pasteur, 13007 Marseille',appareil:'Crémeux',comment:'Premier du concours du meilleur flan de Marseille 2025 : crémeux, équilibré, vanille généreuse.',source:'Le Bonbon Marseille',sourceUrl:'https://www.lebonbon.fr/marseille/actu/meilleur-flan-marseille-se-trouve-cette-patisserie-7e-arrondissement/'},
+  {boulangerie:'Bricoleurs de Douceurs',nom:'Flan du week-end',ville:'Marseille',quartier:'Marseille 7e',adresse:"256 rue d'Endoume, 13007 Marseille",appareil:'Crémeux',comment:'Fait le week-end avec du lait cru de Trets, deux tiers lait, un tiers crème, servi bien frais.',source:'Gault&Millau',sourceUrl:G_FLAN},
+  {boulangerie:'Pâtisserie Alban Guilmet',nom:'Flan vanille',ville:'Caen',adresse:'6 rue Saint-Jean, 14000 Caen',comment:'Le flan signature de la maison : sans œufs, à la fécule, avec du lait de producteurs normands.',source:'Gault&Millau',sourceUrl:'https://fr.gaultmillau.com/fr/news/le-flan'}
+];
+async function geocode(q){
+  try{
+    const r=await fetch('https://data.geopf.fr/geocodage/search?limit=1&q='+encodeURIComponent(q));
+    const j=await r.json(); const f=j.features&&j.features[0];
+    if(f&&f.properties.score>0.5) return {lng:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]};
+  }catch(e){}
+  return null;
+}
+async function seedSelection(){
+  const btn=document.getElementById('seed-btn');
+  const n=allFlans.length;
+  if(!confirm(`Télécharger une sauvegarde CSV, puis supprimer les ${n} flans actuels et ajouter les ${SELECTION.length} adresses sourcées ?\n\nLa suppression est définitive (la sauvegarde CSV reste sur ton ordi).`)) return;
+  btn.disabled=true; btn.textContent='Sauvegarde…';
+  exportCsv();
+  await new Promise(r=>setTimeout(r,1500));
+  btn.textContent='Ajout des adresses…';
+  const now=Date.now(); const docs=[];
+  for(const [i,f] of SELECTION.entries()){
+    const pos=await geocode(f.adresse);
+    docs.push(Object.assign({prix:'',appareil:'',pate:''},f,pos||{},{likes:0,reported:false,approved:true,beenCount:0,ts:now-i*1000,date:new Date().toISOString().slice(0,10)}));
+  }
+  const old=allFlans.map(f=>f.id);
+  btn.textContent='Suppression…';
+  for(let k=0;k<old.length;k+=400){
+    const b=db.batch(); old.slice(k,k+400).forEach(id=>b.delete(db.collection('flans').doc(id))); await b.commit();
+  }
+  const b=db.batch(); docs.forEach(d=>b.set(db.collection('flans').doc(),d)); await b.commit();
+  btn.textContent='Terminé';
+  alert(`C'est fait : ${old.length} flans supprimés, ${docs.length} ajoutés (${docs.filter(d=>typeof d.lat==='number').length} placés sur la carte).`);
 }
 
 function exportCsv(){
