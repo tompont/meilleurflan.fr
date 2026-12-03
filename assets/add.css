@@ -27,7 +27,7 @@
 .add-sub { margin: 0; font-size: 15px; color: var(--mf-ink-soft); }
 
 .add-field { display: flex; align-items: center; gap: 10px; background: var(--mf-white); border: 2px solid var(--mf-line-strong); border-radius: var(--mf-r-md); padding: 0 14px; transition: border-color .15s, box-shadow .15s; }
-.add-field:focus-within { border-color: var(--mf-caramel); box-shadow: 0 0 0 4px #FFE7C2; }
+.add-field:focus-within { border-color: var(--mf-caramel); box-shadow: 0 0 0 4px rgba(245, 196, 81, .35); }
 .add-field input { flex: 1; min-width: 0; height: 54px; border: none; outline: none; background: transparent; font-size: 17px; font-weight: 700; }
 .add-here { align-self: flex-start; }
 
@@ -35,7 +35,7 @@
 .add-results:empty { display: none; }
 .add-result { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px; border: none; border-bottom: 1px solid var(--mf-line-row); background: var(--mf-white); text-align: left; cursor: pointer; transition: background .15s; }
 .add-result:last-child { border-bottom: none; }
-.add-result:hover { background: #FFF6E6; }
+.add-result:hover { background: #F7F7F5; }
 .add-result-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 8px; background: var(--mf-vanilla-soft); }
 .add-result.is-known .add-result-ico { background: var(--mf-gold); }
 .add-result-main { flex: 1; min-width: 0; }
@@ -88,7 +88,7 @@
 .add-name .mf-input { margin-top: 4px; }
 
 .add-done { align-items: center; justify-content: center; text-align: center; }
-.add-done-art { width: 180px; height: 180px; border-radius: 50%; overflow: hidden; flex: none; border: 6px solid #FFFFFF; box-shadow: 0 14px 30px -14px rgba(60, 30, 0, .5); transform: rotate(-6deg); }
+.add-done-art { width: 180px; height: 180px; border-radius: 50%; overflow: hidden; flex: none; border: 6px solid #FFFFFF; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.28); transform: rotate(-6deg); }
 .add-done-art img { width: 100%; height: 100%; object-fit: cover; }
 .add-done .add-title { font-size: 32px; margin-top: 10px; }
 .add-done .add-sub { max-width: 300px; }

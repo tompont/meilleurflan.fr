@@ -5,22 +5,22 @@
 
 :root {
   /* Couleurs */
-  --mf-cream: #FBF3E4;
+  --mf-cream: #FFFFFF;
   --mf-white: #FFFFFF;
-  --mf-vanilla: #F4ECDD;
-  --mf-vanilla-soft: #F4ECDD;
+  --mf-vanilla: #F4F4F2;
+  --mf-vanilla-soft: #F4F4F2;
   --mf-gold: #F5C451;
   --mf-crust: #FFDE85;
   --mf-caramel: #F5C451;
   --mf-caramel-deep: #E07B39;
   --mf-caramel-text: #A8521B;
-  --mf-ink: #2B2A28;
+  --mf-ink: #1F1E1C;
   --mf-ink-soft: #4A4438;
-  --mf-muted: #6B5E4C;
-  --mf-line: #EADBC2;
-  --mf-line-strong: #E2D2B6;
-  --mf-line-row: #F4ECDD;
-  --mf-map-bg: #F6EEDF;
+  --mf-muted: #6B675F;
+  --mf-line: #E6E4DF;
+  --mf-line-strong: #D9D6CF;
+  --mf-line-row: #F0EFEC;
+  --mf-map-bg: #F2F1EE;
   --mf-berry: #E2456B;
   --mf-berry-bg: #FFE8EC;
   --mf-berry-ink: #B4334F;
@@ -48,9 +48,9 @@
   --mf-rose: #FFC3D5;
 
   /* Ombres chaudes */
-  --mf-shadow-sm: 0 6px 14px -10px rgba(80, 25, 0, .5);
-  --mf-shadow-md: 0 14px 30px -22px rgba(150, 70, 10, .5);
-  --mf-shadow-lg: 0 24px 50px -26px rgba(80, 25, 0, .55);
+  --mf-shadow-sm: 0 6px 14px -10px rgba(0, 0, 0, 0.28);
+  --mf-shadow-md: 0 14px 30px -22px rgba(0, 0, 0, 0.28);
+  --mf-shadow-lg: 0 24px 50px -26px rgba(0, 0, 0, 0.3);
 
   /* Mouvement */
   --mf-ease: cubic-bezier(.2, .8, .3, 1);
@@ -101,14 +101,14 @@ a { color: var(--mf-ink); }
 .mf-btn--lg { min-height: 56px; padding: 0 28px; font-size: 17px; border-radius: var(--mf-r-md); }
 .mf-btn--block { width: 100%; }
 .mf-btn--icon { width: 44px; padding: 0; }
-.mf-btn[disabled] { background: #F1E4CE; color: #8A7A6A; cursor: not-allowed; transform: none; }
+.mf-btn[disabled] { background: #EEEDEA; color: #8A7A6A; cursor: not-allowed; transform: none; }
 
 /* ---------- Chips (choix, filtres, villes) ---------- */
 .mf-chip {
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 40px; padding: 0 14px;
   border: none; border-radius: var(--mf-r-chip);
-  background: var(--mf-white); color: var(--mf-ink);
+  background: var(--mf-vanilla); color: var(--mf-ink);
   font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; text-decoration: none;
   transition: background .15s, border-color .15s, color .15s;
 }
@@ -116,21 +116,21 @@ a { color: var(--mf-ink); }
 .mf-chip.is-on, .mf-chip[aria-pressed="true"] { background: var(--mf-ink); color: #FFFFFF; font-weight: 600; }
 .mf-chip small { font-weight: 500; opacity: .6; font-size: 13px; }
 
-.mf-segmented { display: inline-flex; padding: 3px; border-radius: 8px; background: #F1E3C8; }
+.mf-segmented { display: inline-flex; padding: 3px; border-radius: 8px; background: #EFEEEB; }
 .mf-segmented button {
   display: inline-flex; align-items: center; gap: 8px;
   min-height: 40px; padding: 0 16px; border: none; border-radius: 6px;
   background: transparent; font-size: 15px; font-weight: 600; cursor: pointer;
   transition: background .2s var(--mf-ease), box-shadow .2s;
 }
-.mf-segmented button[aria-selected="true"] { background: var(--mf-white); box-shadow: 0 1px 3px rgba(80, 50, 10, .18); }
+.mf-segmented button[aria-selected="true"] { background: var(--mf-white); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
 
 /* ---------- Cartes ---------- */
 .mf-card {
   background: var(--mf-white); border: 1px solid var(--mf-line); border-radius: var(--mf-r-lg);
   transition: transform .2s var(--mf-ease), box-shadow .2s;
 }
-.mf-card--hover:hover { transform: translateY(-3px); box-shadow: 0 22px 38px -24px rgba(150, 70, 10, .5); }
+.mf-card--hover:hover { transform: translateY(-3px); box-shadow: 0 22px 38px -24px rgba(0, 0, 0, 0.28); }
 
 .mf-tag { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 4px; background: var(--mf-vanilla); font-size: 13px; font-weight: 500; }
 
@@ -190,7 +190,7 @@ a { color: var(--mf-ink); }
 }
 
 /* ---------- Stickers ---------- */
-.mf-sticker { border: 5px solid #FFFFFF; box-shadow: 0 10px 24px -10px rgba(60, 30, 0, .45); transition: transform .25s cubic-bezier(.2, .8, .3, 1.5); }
+.mf-sticker { border: 5px solid #FFFFFF; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.25); transition: transform .25s cubic-bezier(.2, .8, .3, 1.5); }
 .mf-sticker:hover { transform: rotate(0deg) scale(1.08) !important; }
 @keyframes mf-spin { to { transform: rotate(360deg); } }
 @keyframes mf-pulse { 0%, 100% { transform: rotate(8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.12); } }

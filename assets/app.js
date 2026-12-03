@@ -118,7 +118,7 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('is-on'), 2600);
 }
 function confetti(x, y, n = 18) {
-  const colors = ['#F5C451', '#FFC4AA', '#E2456B', '#B4E0C2', '#BBD8FA', '#2B2A28'];
+  const colors = ['#F5C451', '#FFC4AA', '#E2456B', '#B4E0C2', '#BBD8FA', '#1F1E1C'];
   for (let i = 0; i < n; i++) {
     const el = document.createElement('div');
     el.className = 'mf-confetti';
@@ -405,7 +405,7 @@ function imgBlock(f, w, h) {
 const sourceTag = (f) => (f.source ? `<span class="mf-tag mf-tag--source">Repéré par ${esc(f.source)}</span>` : '');
 
 function pcard(f, i) {
-  const bg = ['#FFDE85', '#FFC4AA', '#B4E0C2'][i] || '#F4ECDD';
+  const bg = ['#FFDE85', '#FFC4AA', '#B4E0C2'][i] || '#F4F4F2';
   const d = distLabel(f);
   const meta = [f.nom, f.appareil, pateShort(f.pate)].filter(Boolean).map(esc).join(' · ');
   const src = sourceTag(f);
@@ -514,8 +514,8 @@ async function loadBaseMap() {
 }
 function pinIcon(n, on, top) {
   const size = on ? 46 : top ? 36 : 30;
-  const bg = on ? '#2B2A28' : top ? '#F5C451' : '#FFFFFF';
-  const fg = on ? '#FBF3E4' : '#2B2A28';
+  const bg = on ? '#1F1E1C' : top ? '#F5C451' : '#FFFFFF';
+  const fg = on ? '#FFFFFF' : '#1F1E1C';
   return L.divIcon({
     className: '',
     html: `<div class="pin"><span style="width:${size}px;height:${size}px;background:${bg};color:${fg};font-size:${on ? 16 : 14}px">${n}</span><i></i></div>`,

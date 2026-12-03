@@ -84,7 +84,7 @@ def page(slug, title, description, og_title, og_desc, ld, h1, meta_line, body, c
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{SITE}/{slug}">
-<meta name="theme-color" content="#FBF3E4">
+<meta name="theme-color" content="#FFFFFF">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="{SITE}/{slug}">
