@@ -1060,7 +1060,7 @@ async function publish() {
   if (A.busy || !A.place) return;
   const comment = $('#dt-comment').value.trim();
   const name = $('#dt-name').value.trim();
-  if (![comment, name, A.place.name].every(contentOk)) { toast('Un mot ne passe pas notre filtre anti-bêtises. Tu peux corriger ?'); return; }
+  if (![comment, name, A.place.name].every(contentOk)) { toast('Un mot n’est pas accepté. Tu peux le corriger ?'); return; }
   A.busy = true; updatePublish();
   const doc = clean({
     nom: name || 'Flan pâtissier',
