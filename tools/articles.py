@@ -114,7 +114,7 @@ def page(slug, title, description, og_title, og_desc, ld, h1, meta_line, body, c
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/mf.css">
 <link rel="stylesheet" href="/assets/article.css">
 </head>
@@ -123,7 +123,7 @@ def page(slug, title, description, og_title, og_desc, ld, h1, meta_line, body, c
 
 <div class="hd-bar">
 <header class="mf-wrap hd">
-  <a href="/" class="logo" aria-label="meilleurflan.fr, accueil"><span class="logo-mark"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M3 19.5 L28.5 10.5 L28.5 26 L3 26 Z" fill="#F8EBCB"/><path d="M3 19.5 L28.5 10.5 L28.5 14.2 L3 22 Z" fill="#9C4A16"/><circle cx="12" cy="23.6" r=".9" fill="#5B4636"/><circle cx="19" cy="21.4" r=".8" fill="#5B4636"/><circle cx="24.5" cy="23.2" r=".8" fill="#5B4636"/><path d="M2.5 26.3 H29 V10.2" fill="none" stroke="#DDA250" stroke-width="2.4" stroke-linejoin="round"/><path d="M3 19.5 L28.5 10.5 L28.5 26 L3 26 Z" fill="none" stroke="#1F1E1C" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span>meilleurflan<span class="logo-tld">.fr</span></span></a>
+  <a href="/" class="logo" aria-label="meilleurflan.fr, accueil"><img class="logo-mark" src="/assets/flan-carre.jpg" alt="" width="36" height="36"><span>meilleurflan<span class="logo-tld">.fr</span></span></a>
   <nav class="hd-nav" aria-label="Navigation principale">
     <a href="/faq" class="hd-link">FAQ</a>
     <a href="/" class="mf-btn mf-btn--ink">Voir le classement</a>
@@ -146,13 +146,14 @@ def page(slug, title, description, og_title, og_desc, ld, h1, meta_line, body, c
 
 <footer class="ft">
   <div class="mf-wrap">
-    <p class="ft-trust"><span>In Flan We Trust</span></p>
+    <p class="ft-trust"><button type="button" class="ft-sticker" aria-label="In Flan We Trust, changer les couleurs">In Flan We Trust</button></p>
     <div class="ft-links">
       <span>meilleurflan.fr, le classement participatif des flans pâtissiers</span>
       <span><a href="/">Classement</a><a href="/faq">FAQ</a><a href="/recette-flan-patissier">Recette</a></span>
     </div>
   </div>
 </footer>
+<script src="/assets/trust.js" defer></script>
 </body>
 </html>
 """

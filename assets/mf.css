@@ -27,7 +27,7 @@
   --mf-success: #2F7A3E;
 
   /* Typo */
-  --mf-display: 'Schibsted Grotesk', system-ui, sans-serif;
+  --mf-display: 'Young Serif', Georgia, serif;
   --mf-body: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Formes */
@@ -78,7 +78,7 @@ a { color: var(--mf-ink); }
 .mf-wrap { max-width: var(--mf-max); margin: 0 auto; padding: 0 24px; }
 @media (max-width: 640px) { .mf-wrap { padding: 0 16px; } }
 
-.mf-display { font-family: var(--mf-display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.mf-display { font-family: var(--mf-display); font-weight: 400; letter-spacing: -0.015em; line-height: 1.08; }
 
 /* ---------- Boutons ---------- */
 .mf-btn {
@@ -195,3 +195,25 @@ a { color: var(--mf-ink); }
 @keyframes mf-spin { to { transform: rotate(360deg); } }
 @keyframes mf-pulse { 0%, 100% { transform: rotate(8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.12); } }
 .mf-photo-todo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #8C7F6C; font-size: 13px; }
+
+/* Sticker In Flan We Trust : change de couleurs au clic */
+.ft { --ft-bg: #ECC764; --st-bg: #FFFFFF; --st-tx: #2B2A28; --ft-tx: #1F1E1C; background: var(--ft-bg) !important; color: var(--ft-tx); transition: background .35s ease, color .35s ease; }
+.ft a, .ft .ft-links button, .ft .ft-credits { color: var(--ft-tx) !important; }
+.ft .ft-links { border-top-color: color-mix(in srgb, var(--ft-tx) 22%, transparent) !important; }
+.ft[data-t="1"] { --ft-bg: #1F1E1C; --st-bg: #ECC764; --st-tx: #1F1E1C; --ft-tx: #FAF7F2; }
+.ft[data-t="2"] { --ft-bg: #FFC4AA; --st-bg: #1F1E1C; --st-tx: #FFDE85; }
+.ft[data-t="3"] { --ft-bg: #B4E0C2; --st-bg: #FFFFFF; --st-tx: #1F5D45; }
+.ft[data-t="4"] { --ft-bg: #BBD8FA; --st-bg: #FFC3D5; --st-tx: #1F1E1C; }
+.ft[data-t="5"] { --ft-bg: #D8C5F4; --st-bg: #FFDE85; --st-tx: #1F1E1C; }
+.ft-sticker { display: inline-block; padding: 14px 40px 22px; border: none; border-radius: 22px; background: var(--st-bg); color: var(--st-tx); font-family: var(--mf-display); font-weight: 400; font-size: clamp(44px, 8.5vw, 104px); line-height: 1; letter-spacing: -0.02em; transform: rotate(-3deg); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .45); cursor: pointer; transition: background .35s ease, color .35s ease, transform .3s cubic-bezier(.2, .8, .3, 1.5); -webkit-tap-highlight-color: transparent; }
+.ft-sticker:hover { transform: rotate(-1deg) scale(1.02); }
+.ft-sticker.is-pop { animation: mf-sticker-pop .45s cubic-bezier(.2, .8, .3, 1.5); }
+@keyframes mf-sticker-pop { 0% { transform: rotate(-3deg) scale(1); } 40% { transform: rotate(3deg) scale(1.06); } 100% { transform: rotate(-3deg) scale(1); } }
+@media (max-width: 640px) { .ft-sticker { padding: 10px 22px 16px; border-radius: 16px; } }
+
+/* Logo : ta part de flan + le nom */
+.logo { display: inline-flex !important; align-items: center; gap: 10px; font-family: var(--mf-display) !important; font-weight: 400 !important; letter-spacing: -0.01em !important; font-size: 24px; color: var(--mf-ink); text-decoration: none; }
+.logo-mark { flex: none; width: 36px !important; height: 36px !important; border-radius: 50% !important; object-fit: cover; border: 3px solid #FFFFFF; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); transform: rotate(-6deg); background: none !important; transition: transform .25s cubic-bezier(.2, .8, .3, 1.5); }
+.logo:hover .logo-mark { transform: rotate(6deg) scale(1.06); }
+.logo-tld { color: #A39A8C; font-weight: 400 !important; }
+@media (max-width: 640px) { .logo { font-size: 21px; } .logo-mark { width: 32px !important; height: 32px !important; } }
