@@ -90,7 +90,7 @@ const prixInfo = (v) => PRIX.find((p) => p.v === v) || { v, l: v || '?', n: 99 }
 const pateShort = (v) => (PATES.find((p) => p.v === v) || { l: v || '' }).l;
 const hashNum = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
 
-const FLAN_IMG = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Flan_Parisien%2C_Ludivine_Paris%2C_Los_Angeles_20250625_151737.jpg/330px-Flan_Parisien%2C_Ludivine_Paris%2C_Los_Angeles_20250625_151737.jpg';
+const FLAN_IMG = '/assets/flan-carre.jpg';
 const ICO_CAM = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const PHOTO_TODO = `<div class="mf-photo-todo">${ICO_CAM}<span>Photo à venir</span></div>`;
 const HEART = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9.5C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 7C19.5 16.4 12 21 12 21z"/></svg>';
@@ -118,7 +118,7 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('is-on'), 2600);
 }
 function confetti(x, y, n = 18) {
-  const colors = ['#F5C451', '#FBD5C4', '#E2456B', '#CFE6D4', '#D3E5F5', '#2B2A28'];
+  const colors = ['#F5C451', '#FFC4AA', '#E2456B', '#B4E0C2', '#BBD8FA', '#1F1E1C'];
   for (let i = 0; i < n; i++) {
     const el = document.createElement('div');
     el.className = 'mf-confetti';
@@ -243,8 +243,8 @@ function render() {
 }
 
 const TINTS = [
-  { bg: '#FBE7B0', deep: '#E0A12B' }, { bg: '#FBD5C4', deep: '#E07B39' }, { bg: '#CFE6D4', deep: '#4E9A62' },
-  { bg: '#E6D9F2', deep: '#8A63B8' }, { bg: '#D3E5F5', deep: '#4C86BE' }, { bg: '#F9D3DE', deep: '#C9506F' }
+  { bg: '#FFDE85', deep: '#E0A12B' }, { bg: '#FFC4AA', deep: '#E07B39' }, { bg: '#B4E0C2', deep: '#4E9A62' },
+  { bg: '#D8C5F4', deep: '#8A63B8' }, { bg: '#BBD8FA', deep: '#4C86BE' }, { bg: '#FFC3D5', deep: '#C9506F' }
 ];
 const tintOf = (ville) => {
   const i = cityList().findIndex((c) => norm(c.name) === norm(ville));
@@ -258,7 +258,7 @@ let heroKey = '', heroCities = [], heroI = 0, heroTimer = null;
 
 function renderHero() {
   document.title = S.city === 'all'
-    ? 'MeilleurFlan.fr — Le classement des meilleurs flans pâtissiers de France'
+    ? 'Meilleur flan pâtissier : le classement par ville | MeilleurFlan'
     : `Meilleur flan à ${S.city} — le classement MeilleurFlan.fr`;
   if (!S.loaded) return;
   const withPhoto = cityList().filter((c) => cityPhoto(c.name, 10, 10));
@@ -283,11 +283,11 @@ function buildHero() {
   if (!words.length) {
     title.innerHTML = 'Le meilleur flan de France<span class="hero-sub">Ajoute le premier.</span>';
   } else {
-    const city = words.map((c, k) => `<span class="hero-city ${k ? 'is-out is-next' : ''}" style="background:${tintOf(c).bg}" data-city="${esc(c)}">${esc(c)}</span>`).join('');
+    const city = words.map((c, k) => `<span class="hero-city ${k ? 'is-out is-next' : ''}" data-city="${esc(c)}">${cityPhoto(c, 120, 120) ? `<img src="${cityPhoto(c, 120, 120)}" alt="">` : ''}${esc(c)}</span>`).join('');
     const top = words.map((c, k) => {
       const f = topOf(c);
       return `<span class="${k ? 'is-out is-next' : ''}">${f
-        ? `<a href="#flan-${esc(f.id)}" data-open="${esc(f.id)}" style="text-decoration-color:${tintOf(c).deep}">${esc(f.boulangerie)}</a>`
+        ? `<a href="#flan-${esc(f.id)}" data-open="${esc(f.id)}">${esc(f.boulangerie)}</a>`
         : 'à découvrir'}</span>`;
     }).join('');
     title.innerHTML = `Le meilleur flan de <span class="rot rot-city">${city}</span><span class="hero-sub">est chez <span class="rot rot-top">${top}</span></span>`;
@@ -306,7 +306,8 @@ function placeCollage() {
   $$('#collage .polaroid').forEach((el, k) => {
     const d = (k - heroI + n) % n;
     const slot = d === 0 ? 's2' : d === 1 ? 's1' : d === 2 ? 's0' : 'is-hidden';
-    el.className = `polaroid ${slot}`;
+    el.classList.remove('s0', 's1', 's2', 'is-hidden');
+    el.classList.add(slot);
   });
 }
 
@@ -330,6 +331,7 @@ function stepHero() {
 function updateVotes() {
   const c = S.city === 'all' ? heroCities[heroI] : S.city;
   const el = $('#stk-votes');
+  if (!el) return;
   if (!c) { el.hidden = true; return; }
   const v = votesOf(c);
   el.hidden = !v;
@@ -397,25 +399,30 @@ function voteBtn(f, size = 'sm') {
 }
 
 function imgBlock(f, w, h) {
-  return f.photo
-    ? `<img class="photo" src="${esc(imgUrl(f.photo, w, h))}" alt="Flan de ${esc(f.boulangerie)}" loading="lazy">`
-    : PHOTO_TODO;
+  if (f.photo) return `<img class="photo" src="${esc(imgUrl(f.photo, w, h))}" alt="Flan de ${esc(f.boulangerie)}" loading="lazy">`;
+  const city = cityPhoto(f.ville, w, h);
+  if (!city) return PHOTO_TODO;
+  return `<img class="photo is-city" src="${city}" alt="" loading="lazy" data-city-img>`;
 }
+const sourceTag = (f) => (f.source ? `<span class="mf-tag mf-tag--source">Repéré par ${esc(f.source)}</span>` : '');
 
 function pcard(f, i) {
-  const bg = ['#FBE7B0', '#FBD5C4', '#CFE6D4'][i] || '#F4ECDD';
+  const bg = ['#FFDE85', '#FFC4AA', '#B4E0C2'][i] || '#F4F4F2';
   const d = distLabel(f);
   const meta = [f.nom, f.appareil, pateShort(f.pate)].filter(Boolean).map(esc).join(' · ');
+  const src = sourceTag(f);
   return `
   <article class="mf-card mf-card--hover pcard ${i === 0 && S.sort === 'likes' ? 'is-first' : ''}" data-open="${esc(f.id)}">
     <div class="pcard-img ${f.photo ? 'has-photo' : ''}" style="background:${bg}">
       ${imgBlock(f, 640, 400)}
       <span class="pcard-rank">${i + 1}</span>
-      <span class="pcard-price">${esc(prixInfo(f.prix).l)}</span>
+      ${f.prix ? `<span class="pcard-price">${esc(prixInfo(f.prix).l)}</span>` : ''}
+      ${!f.photo && photosOn() ? `<button type="button" class="pcard-addphoto" data-photo="${esc(f.id)}">${ICO_CAM}<span>Ajouter une photo</span></button>` : ''}
     </div>
     <div class="pcard-body">
       <h3 class="pcard-name">${esc(f.boulangerie)}</h3>
       <p class="pcard-meta">${meta}</p>
+      ${src ? `<div class="pcard-tags">${src}</div>` : ''}
       <p class="pcard-where">${esc(placeLabel(f))}${d ? ` <span>· ${d}</span>` : ''}</p>
       <div class="pcard-actions">
         ${voteBtn(f)}
@@ -435,7 +442,7 @@ function row(f, n, opts = {}) {
   <div class="row ${opts.on ? 'is-on' : ''}" data-${opts.select ? 'select' : 'open'}="${esc(f.id)}" tabindex="0">
     <span class="row-rank">${n}</span>
     <div class="row-main"><strong>${esc(f.boulangerie)}</strong><span>${sub}</span></div>
-    <span class="row-price">${esc(prixInfo(f.prix).l)}</span>
+    <span class="row-price">${f.prix ? esc(prixInfo(f.prix).l) : ''}</span>
     <span class="row-likes">${HEART}${f.likes || 0}</span>
     ${opts.select ? '' : `<a class="mf-btn mf-btn--caramel mf-btn--sm row-go" href="${esc(goUrl(f))}" target="_blank" rel="noopener" data-go>Y aller</a>`}
   </div>`;
@@ -485,17 +492,32 @@ let map = null, layer = null, meMarker = null, lastFitKey = '';
 function ensureMap() {
   if (map || !window.L) return !!map;
   map = L.map('map', { zoomControl: true, scrollWheelZoom: false, tap: true }).setView(FRANCE, 5);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © CARTO', maxZoom: 19
-  }).addTo(map);
+  map.attributionControl.setPrefix(false);
+  loadBaseMap();
   layer = L.layerGroup().addTo(map);
   map.on('click', () => { S.selId = null; renderMapCard(); highlightMapList(); });
   return true;
 }
+const MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
+const MAP_ATTR = '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+function loadScript(src) {
+  return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+}
+function loadCss(href) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l); }
+async function loadBaseMap() {
+  try {
+    loadCss('https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css');
+    await loadScript('https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js');
+    await loadScript('https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js');
+    L.maplibreGL({ style: MAP_STYLE, attribution: MAP_ATTR }).addTo(map);
+  } catch (e) {
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19 }).addTo(map);
+  }
+}
 function pinIcon(n, on, top) {
   const size = on ? 46 : top ? 36 : 30;
-  const bg = on ? '#2B2A28' : top ? '#F5C451' : '#FFFFFF';
-  const fg = on ? '#FBF3E4' : '#2B2A28';
+  const bg = on ? '#1F1E1C' : top ? '#F5C451' : '#FFFFFF';
+  const fg = on ? '#FAF7F2' : '#1F1E1C';
   return L.divIcon({
     className: '',
     html: `<div class="pin"><span style="width:${size}px;height:${size}px;background:${bg};color:${fg};font-size:${on ? 16 : 14}px">${n}</span><i></i></div>`,
@@ -588,7 +610,7 @@ function setView(v) {
 }
 function scrollToViews() {
   const target = $(S.view === 'map' ? '#view-map' : '#view-list');
-  const top = target.getBoundingClientRect().top + window.scrollY - $('.toolbar').offsetHeight;
+  const top = target.getBoundingClientRect().top + window.scrollY - $('.toolbar').offsetHeight - $('.hd-bar').offsetHeight;
   if (Math.abs(window.scrollY - top) > 4) window.scrollTo({ top, behavior: 'smooth' });
 }
 
@@ -734,11 +756,12 @@ function renderSheet(f) {
       <h2 class="mf-display sheet-title" id="sheet-title">${esc(f.boulangerie)}</h2>
       <p class="sheet-sub">${[f.nom, f.adresse || placeLabel(f), d].filter(Boolean).map(esc).join(' · ')}</p>
       <div class="sheet-facts">
-        <div><small>Prix</small><b>${esc(prixInfo(f.prix).l)}</b></div>
-        <div><small>Texture</small><b>${esc(f.appareil || '?')}</b></div>
-        <div><small>Pâte</small><b>${esc(pateShort(f.pate) || '?')}</b></div>
+        <div><small>Prix</small><b>${f.prix ? esc(prixInfo(f.prix).l) : '—'}</b></div>
+        <div><small>Texture</small><b>${esc(f.appareil || '—')}</b></div>
+        <div><small>Pâte</small><b>${esc(pateShort(f.pate) || '—')}</b></div>
       </div>
-      ${f.comment ? `<p class="sheet-quote">« ${esc(f.comment)} »</p>` : ''}
+      ${f.source ? `<p class="sheet-quote">${f.comment ? `${esc(f.comment)} ` : ''}<span class="sheet-source">Repéré par ${f.sourceUrl ? `<a href="${esc(f.sourceUrl)}" target="_blank" rel="noopener">${esc(f.source)}</a>` : esc(f.source)}</span></p>`
+        : f.comment ? `<p class="sheet-quote">« ${esc(f.comment)} »</p>` : ''}
       <div class="sheet-actions">
         <a class="mf-btn mf-btn--caramel mf-btn--lg" href="${esc(goUrl(f))}" target="_blank" rel="noopener">${ICO_GO}Y aller${d ? ` · ${d.replace('à ', '')}` : ''}</a>
         ${voteBtn(f, 'lg')}
@@ -1138,6 +1161,8 @@ document.addEventListener('click', (e) => {
   }
   const sel = t.closest('[data-select]');
   if (sel) { selectOnMap(sel.dataset.select, true); return; }
+  const ph = t.closest('[data-photo]');
+  if (ph) { e.stopPropagation(); askPhoto(ph.dataset.photo); return; }
   const open = t.closest('[data-open]');
   if (open) { e.preventDefault(); openSheet(open.dataset.open); return; }
   const sug = t.closest('[data-sug]');
@@ -1148,8 +1173,6 @@ document.addEventListener('click', (e) => {
   if (t.closest('[data-close]') || t.id === 'sheet-bg') { closeSheet(); return; }
   const sh = t.closest('[data-share]');
   if (sh) { share(S.flans.find((x) => x.id === sh.dataset.share)); return; }
-  const ph = t.closest('[data-photo]');
-  if (ph) { askPhoto(ph.dataset.photo); return; }
   const rep = t.closest('[data-report]');
   if (rep) { sheetMode = 'report'; renderSheet(S.flans.find((x) => x.id === rep.dataset.report)); return; }
   if (t.closest('[data-report-cancel]')) { sheetMode = 'info'; renderSheet(S.flans.find((x) => x.id === sheetId)); return; }
@@ -1256,6 +1279,13 @@ $('#photo-only').addEventListener('change', async (e) => {
 /* =========================================================================
    Démarrage
    ========================================================================= */
+
+const hdBar = $('.hd-bar');
+const onScroll = () => hdBar.classList.toggle('is-scrolled', window.scrollY > 8);
+const setHdH = () => document.documentElement.style.setProperty('--hd-h', `${hdBar.offsetHeight}px`);
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', setHdH);
+onScroll(); setHdH();
 
 const params = new URLSearchParams(location.search);
 const startCity = params.get('ville') || store.get('mf_city', 'all') || 'all';

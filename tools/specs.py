@@ -1,0 +1,194 @@
+"""Métadonnées et questions fréquentes des pages générées par articles.py.
+
+Chaque entrée de faq est (question, réponse texte pour Google, réponse HTML pour la page).
+"""
+
+
+def q(question, answer, answer_html=None):
+    return (question, answer, answer_html or answer)
+
+
+LYON_FAQ = [
+    q('Où manger le meilleur flan de Lyon ?',
+      "Parmi les adresses les plus citées : la pâtisserie Sébastien Bouillet à la Croix-Rousse, Alma par Marvin Brandao rue Bugeaud (Lyon 6e) et le Flanboyant, bar à flan de la rue Lanterne (Lyon 1er). Le classement de MeilleurFlan.fr permet de voir celles que les amateurs préfèrent."),
+    q('Existe-t-il un concours du meilleur flan à Lyon ?',
+      "Oui. Un concours consacré au flan pâtissier a lieu chaque printemps à Lyon depuis 2023, porté par le chef Fabrice Bonnot et la radio Scoop. L'édition 2025 s'est tenue place Antonin-Poncet les 26 et 27 avril."),
+    q('Combien coûte une part de flan à Lyon ?',
+      "Le prix varie selon les adresses : une part de flan de boulangerie coûte généralement quelques euros, et un flan de chef un peu plus. Les prix renseignés par la communauté sont visibles dans le classement de MeilleurFlan.fr."),
+]
+
+PARIS_FAQ = [
+    q('Où manger le meilleur flan de Paris ?',
+      "Les guides citent souvent Utopie (11e), Kopain (10e), Mille & Un (6e) et La Goutte d'Or (18e). Le concours 2025 des boulangers du Grand Paris a, lui, récompensé À Deux Mains à Suresnes, puis Bakery 8 Bopain comme première adresse parisienne."),
+    q('Pourquoi parle-t-on de flan parisien ?',
+      "« Flan parisien » est le surnom courant du flan pâtissier de boulangerie, sur pâte feuilletée ou brisée, que l'on trouve dans la plupart des boulangeries de la capitale."),
+    q('Qui organise le concours du meilleur flan de Paris ?',
+      "Le Syndicat des boulangers du Grand Paris organise un concours du meilleur flan pour les boulangeries d'Île-de-France. L'édition 2025 s'est tenue le 6 juin 2025."),
+]
+
+RECETTE_FAQ = [
+    q('Quelle pâte utiliser pour un flan pâtissier ?',
+      "Une pâte feuilletée pur beurre donne un fond croustillant et feuilleté ; une pâte brisée donne un fond plus sablé et plus ferme. Les deux sont traditionnelles. L'essentiel est qu'elle soit bien froide avant la cuisson."),
+    q('Maïzena ou poudre à flan ?',
+      "Les deux fonctionnent. La fécule de maïs (Maïzena) est la plus courante. La poudre à flan contient de l'amidon, des arômes et parfois un colorant : elle donne une couleur plus jaune mais un goût moins naturel."),
+    q('À quelle température cuire un flan pâtissier ?',
+      "Autour de 180 °C, chaleur statique, sur la grille du bas du four, pendant 45 à 55 minutes pour un moule de 22 à 24 cm. Si la surface fissure, baissez à 170 °C et prolongez la cuisson."),
+    q('Combien de temps laisser reposer un flan avant de le couper ?',
+      "Au moins 4 heures au réfrigérateur, idéalement une nuit. Le flan finit de prendre en refroidissant : coupé tiède, il s'effondre."),
+]
+
+CONSERVATION_FAQ = [
+    q('Combien de temps se conserve un flan pâtissier ?',
+      "2 à 3 jours au réfrigérateur, bien couvert. Il est meilleur dans les 48 heures."),
+    q('Peut-on laisser un flan hors du frigo ?',
+      "Pas plus de deux heures environ, et moins quand il fait chaud. C'est un dessert à base de lait et d'œufs, qui doit rester au froid."),
+    q('Peut-on congeler un flan pâtissier ?',
+      "Oui, environ deux à trois mois, bien emballé. L'appareil peut rendre un peu d'eau et la pâte perd son croustillant. Décongelez-le au réfrigérateur et ne le recongelez pas."),
+]
+
+FAR_FAQ = [
+    q('Quelle est la différence entre un flan et un far breton ?',
+      "Le flan pâtissier a un fond de pâte et une crème épaissie à l'amidon. Le far breton n'a pas de pâte : c'est une pâte épaisse à base de farine, d'œufs et de lait, souvent garnie de pruneaux, cuite directement dans un plat."),
+    q('Quelle est la différence entre un flan et un clafoutis ?',
+      "Le clafoutis n'a pas de pâte : c'est un appareil léger à base d'œufs, de lait et d'un peu de farine, versé sur des fruits, traditionnellement des cerises. Le flan pâtissier repose sur une pâte et ne contient pas de fruits dans sa version classique."),
+    q('Crème caramel et flan, est-ce la même chose ?',
+      "Non. La crème caramel, ou flan aux œufs, ne contient que des œufs, du lait, du sucre et un caramel, et cuit au bain-marie. Le flan pâtissier contient de l'amidon et cuit sur une pâte."),
+]
+
+SITE_FAQ = [
+    q('Comment fonctionne le classement de MeilleurFlan.fr ?',
+      "Le classement est participatif : chaque visiteur peut voter pour les flans qu'il a aimés. Dans chaque ville, les flans sont classés par nombre de votes. On peut aussi trier par distance ou par prix.",
+      "Le classement est participatif : chaque visiteur peut voter pour les flans qu'il a aimés. Dans chaque ville, les flans sont classés par nombre de votes. On peut aussi trier par distance ou par prix. <a href=\"/\">Voir le classement</a>."),
+    q('Comment ajouter un flan ?',
+      "Cliquez sur « Ajouter un flan », cherchez la boulangerie par son nom ou son adresse, puis renseignez le prix, la texture et la pâte. Si le flan existe déjà, le site vous le propose pour voter plutôt que de créer un doublon."),
+    q('Pourquoi mon flan n\'apparaît-il pas tout de suite ?',
+      "Chaque nouveau flan est vérifié avant d'être publié, pour éviter les doublons, les erreurs d'adresse et les abus. La vérification est généralement faite rapidement."),
+    q('Peut-on voter plusieurs fois ?',
+      "Non : un vote par flan et par appareil. Vous pouvez retirer votre vote à tout moment en cliquant à nouveau sur le bouton."),
+    q('Comment ajouter une photo de flan ?',
+      "Depuis la fiche d'un flan, choisissez « Ajouter une photo ». Les photos sont vérifiées avant d'apparaître sur le site. Merci de n'envoyer que vos propres photos."),
+    q('Que signifie « Repéré par » sur une fiche ?',
+      "Ce badge indique qu'une adresse a été citée par un guide, un média ou un concours, avec un lien vers la source. Il ne remplace pas les votes : le classement reste fait par les visiteurs."),
+    q('Une information est fausse ou la boulangerie a fermé, que faire ?',
+      "Ouvrez la fiche du flan et choisissez « Signaler une erreur ». Le flan est retiré du classement le temps d'une vérification."),
+    q('MeilleurFlan.fr est-il gratuit ?',
+      "Oui, le site est gratuit, sans inscription. Aucune boulangerie ne paie pour apparaître ou être mieux classée."),
+]
+
+FLAN_FAQ = [
+    q('Quelle est la différence entre flan et flan pâtissier ?',
+      "Le flan pâtissier cuit sur une pâte et contient de l'amidon ; le flan aux œufs, ou crème caramel, n'a ni pâte ni amidon et cuit au bain-marie.",
+      "Le flan pâtissier cuit sur une pâte et contient de l'amidon ; le flan aux œufs, ou crème caramel, n'a ni pâte ni amidon et cuit au bain-marie. <a href=\"/difference-flan-flan-patissier\">Tout comprendre</a>."),
+    q('Comment reconnaître un bon flan pâtissier ?',
+      "Un appareil lisse et crémeux, une pâte cuite jusqu'au fond, un vrai goût de vanille et une surface bien caramélisée.",
+      "Un appareil lisse et crémeux, une pâte cuite jusqu'au fond, un vrai goût de vanille et une surface bien caramélisée. <a href=\"/guide-flan-patissier\">Les critères en détail</a>."),
+    q('Comment savoir si un flan est cuit ?',
+      "Les bords sont pris, le centre tremble encore légèrement et une lame plantée à mi-chemin entre le bord et le centre ressort presque propre.",
+      "Les bords sont pris, le centre tremble encore légèrement et une lame plantée à mi-chemin entre le bord et le centre ressort presque propre. <a href=\"/savoir-si-flan-cuit\">Les 5 signes</a>."),
+    q('Combien de temps se conserve un flan ?',
+      "2 à 3 jours au réfrigérateur, bien couvert.",
+      "2 à 3 jours au réfrigérateur, bien couvert. <a href=\"/conservation-flan\">Frigo et congélation</a>."),
+]
+
+
+def faq_section(title, items, anchor=''):
+    rows = '\n'.join(f'    <details><summary>{qq}</summary><div><p>{ah}</p></div></details>' for qq, _, ah in items)
+    a = f' id="{anchor}"' if anchor else ''
+    return f'  <h2{a}>{title}</h2>\n  <div class="faq">\n{rows}\n  </div>'
+
+
+GUIDES_LIST = """  <h2 id="guides">Tous les guides</h2>
+  <ul>
+    <li><a href="/meilleur-flan-lyon">Les meilleurs flans de Lyon</a></li>
+    <li><a href="/meilleur-flan-paris">Les meilleurs flans de Paris</a></li>
+    <li><a href="/recette-flan-patissier">Recette du flan pâtissier</a></li>
+    <li><a href="/conservation-flan">Combien de temps se conserve un flan ?</a></li>
+    <li><a href="/flan-far-clafoutis-difference">Flan, far breton, clafoutis, crème caramel : les différences</a></li>
+    <li><a href="/savoir-si-flan-cuit">Comment savoir si un flan est cuit ?</a></li>
+    <li><a href="/difference-flan-flan-patissier">Flan ou flan pâtissier ?</a></li>
+    <li><a href="/guide-flan-patissier">Reconnaître un bon flan pâtissier</a></li>
+  </ul>"""
+
+RECIPE_LD = {
+    '@type': 'Recipe',
+    'name': 'Flan pâtissier',
+    'description': 'La recette du flan pâtissier sur pâte feuilletée : crème vanille épaissie sur le feu, cuisson au four et repos au froid.',
+    'recipeCategory': 'Dessert',
+    'recipeCuisine': 'Française',
+    'recipeYield': '8 parts',
+    'prepTime': 'PT30M',
+    'cookTime': 'PT50M',
+    'totalTime': 'PT5H20M',
+    'keywords': 'flan pâtissier, flan parisien, recette flan',
+    'author': {'@type': 'Organization', 'name': 'MeilleurFlan.fr'},
+    'recipeIngredient': [
+        '1 pâte feuilletée pur beurre (environ 250 g)', '750 ml de lait entier', '250 ml de crème liquide entière',
+        '4 œufs', '170 g de sucre', '90 g de fécule de maïs', '1 gousse de vanille'],
+    'recipeInstructions': [
+        {'@type': 'HowToStep', 'name': 'Foncer le moule', 'text': 'Foncer un moule de 22 à 24 cm avec la pâte, piquer le fond et réserver 30 minutes au réfrigérateur.'},
+        {'@type': 'HowToStep', 'name': 'Infuser la vanille', 'text': 'Chauffer le lait et la crème avec la vanille fendue et grattée, laisser infuser 10 minutes.'},
+        {'@type': 'HowToStep', 'name': "Préparer l'appareil", 'text': 'Fouetter les œufs et le sucre, ajouter la fécule, puis verser le lait chaud petit à petit en fouettant.'},
+        {'@type': 'HowToStep', 'name': 'Épaissir sur le feu', 'text': "Cuire à feu moyen en fouettant sans arrêt jusqu'à épaississement, laisser bouillonner une minute."},
+        {'@type': 'HowToStep', 'name': 'Cuire', 'text': 'Verser sur la pâte et cuire 45 à 55 minutes à 180 °C sur la grille du bas, jusqu\'à ce que la surface soit dorée et le centre encore tremblant.'},
+        {'@type': 'HowToStep', 'name': 'Reposer', 'text': 'Laisser refroidir puis réfrigérer au moins 4 heures avant de couper.'},
+    ],
+}
+
+SPECS = {
+    'meilleur-flan-lyon': dict(
+        slug='meilleur-flan-lyon',
+        title='Meilleur flan de Lyon : les adresses à connaître (2026) — MeilleurFlan.fr',
+        description="Bouillet à la Croix-Rousse, Alma rue Bugeaud, le Flanboyant… Les meilleures adresses de flan pâtissier à Lyon, repérées par les guides et la presse.",
+        headline='Où manger le meilleur flan pâtissier à Lyon ?',
+        h1='Où manger le meilleur flan à Lyon ?',
+        faq=LYON_FAQ,
+    ),
+    'meilleur-flan-paris': dict(
+        slug='meilleur-flan-paris',
+        title='Meilleur flan de Paris : adresses et palmarès (2026) — MeilleurFlan.fr',
+        description="Utopie, Kopain, Mille & Un et le palmarès des boulangers du Grand Paris : où manger le meilleur flan parisien.",
+        headline='Où manger le meilleur flan à Paris ?',
+        h1='Où manger le meilleur flan à Paris ?',
+        faq=PARIS_FAQ,
+    ),
+    'recette-flan-patissier': dict(
+        slug='recette-flan-patissier',
+        title='Recette du flan pâtissier : la méthode pas à pas — MeilleurFlan.fr',
+        description="La recette du flan pâtissier maison : ingrédients, crème épaissie sur le feu, cuisson, repos et les erreurs à éviter pour un flan crémeux.",
+        headline='Recette du flan pâtissier : la méthode pas à pas',
+        h1='La recette du flan pâtissier',
+        faq=RECETTE_FAQ,
+        ld_extra=[RECIPE_LD],
+    ),
+    'conservation-flan': dict(
+        slug='conservation-flan',
+        title='Combien de temps se conserve un flan pâtissier ? — MeilleurFlan.fr',
+        description="Au réfrigérateur, hors du frigo ou au congélateur : combien de temps garder un flan pâtissier et comment le conserver sans abîmer sa texture.",
+        headline='Combien de temps se conserve un flan pâtissier ?',
+        h1='Combien de temps se conserve un flan ?',
+        faq=CONSERVATION_FAQ,
+    ),
+    'flan-far-clafoutis-difference': dict(
+        slug='flan-far-clafoutis-difference',
+        title='Flan, far breton, clafoutis, crème caramel : les différences — MeilleurFlan.fr',
+        description="Pâte, farine, amidon, cuisson : ce qui distingue vraiment le flan pâtissier, le far breton, le clafoutis et la crème caramel.",
+        headline='Flan, far breton, clafoutis, crème caramel : quelles différences ?',
+        h1='Flan, far, clafoutis : quelles différences ?',
+        faq=FAR_FAQ,
+    ),
+    'faq': dict(
+        slug='faq',
+        title='Questions fréquentes — MeilleurFlan.fr',
+        description="Comment fonctionne le classement, comment ajouter un flan ou une photo, et toutes les questions sur le flan pâtissier.",
+        headline='Questions fréquentes',
+        h1='Questions fréquentes',
+        meta_line='Le classement, les votes, les photos et le flan pâtissier.',
+        faq=SITE_FAQ + FLAN_FAQ,
+    ),
+}
+
+FAQ_BODY = '\n\n'.join([
+    faq_section('Le classement', SITE_FAQ),
+    faq_section('Le flan pâtissier', FLAN_FAQ),
+    GUIDES_LIST,
+])
