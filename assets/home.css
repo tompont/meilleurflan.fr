@@ -103,7 +103,7 @@
 }
 
 /* ---------- Barre Classement / Carte ---------- */
-.toolbar { position: sticky; top: 0; z-index: 30; background: rgba(251, 243, 228, .96); border-top: 1px solid var(--mf-line); border-bottom: 1px solid var(--mf-line); }
+.toolbar { position: sticky; top: 0; z-index: 30; background: var(--mf-cream); border-top: 1px solid var(--mf-line); border-bottom: 1px solid var(--mf-line); }
 .toolbar-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
 .toolbar-filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
 .toolbar-filters::-webkit-scrollbar { display: none; }
@@ -249,3 +249,28 @@
   .stk-votes { right: auto; left: 0; top: 2%; transform: rotate(-4deg); }
   .pcard-img:not(.has-photo) { height: 110px; }
 }
+
+/* Header fixe */
+:root { --hd-h: 76px; }
+.hd-bar { position: sticky; top: 0; z-index: 50; background: rgba(251, 243, 228, .92); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+.hd-bar.is-scrolled { border-bottom-color: var(--mf-line); box-shadow: 0 8px 20px -18px rgba(60, 30, 0, .5); }
+.hd { padding-top: 14px; padding-bottom: 14px; }
+.toolbar { top: var(--hd-h); }
+html { scroll-padding-top: calc(var(--hd-h) + 64px); }
+@media (max-width: 640px) {
+  :root { --hd-h: 68px; }
+  .hd { padding-top: 12px; padding-bottom: 12px; }
+}
+
+/* Photo de ville en fond quand le flan n'a pas encore de photo */
+.pcard-img img.is-city, .sheet-img img.is-city { filter: saturate(.85); }
+.pcard-img:has(img.is-city)::after, .sheet-img:has(img.is-city)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43, 42, 40, .28), rgba(43, 42, 40, 0) 45%, rgba(43, 42, 40, .35)); pointer-events: none; }
+.pcard-img:has(img.is-city) .pcard-rank { color: #FFFFFF; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); z-index: 1; }
+.pcard-price, .sheet-close, .sheet-rank { z-index: 2; }
+.pcard-addphoto { position: absolute; left: 12px; bottom: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: none; border-radius: 8px; background: rgba(255, 255, 255, .92); font-size: 13px; font-weight: 600; cursor: pointer; transition: transform .15s var(--mf-ease); }
+.pcard-addphoto svg { width: 16px; height: 16px; }
+.pcard-addphoto:hover { transform: translateY(-1px); }
+.mf-tag--source { background: var(--mf-butter); color: #7A5410; }
+.sheet-source { display: block; margin-top: 6px; font-style: normal; font-size: 13px; font-weight: 600; color: var(--mf-muted); }
+.sheet-source a { color: var(--mf-ink); }
+.leaflet-container .maplibregl-canvas { outline: none; }
