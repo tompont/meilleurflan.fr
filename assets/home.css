@@ -30,7 +30,20 @@
 .hero-art-slice { position: absolute; left: 4%; right: 4%; top: 22%; cursor: pointer; }
 .hero-art-slice:hover { animation: mf-wobble .7s ease-in-out; }
 .hero-art-tag { position: absolute; right: 0; top: 6%; padding: 8px 14px; border-radius: var(--mf-pill); background: var(--mf-white); box-shadow: var(--mf-shadow-md); font-size: 14px; font-weight: 700; }
+/* Photo de la ville dans l'accroche */
+.hero-photo { position: absolute; inset: 4% 0 16% 8%; border-radius: 28px; overflow: hidden; opacity: 0; transform: scale(.96); transition: opacity .45s var(--mf-ease), transform .45s var(--mf-ease); box-shadow: var(--mf-shadow-lg); background: var(--mf-vanilla); }
+.hero-photo.is-on { opacity: 1; transform: none; }
+.hero-photo img, .hero-banner img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) sepia(.14) contrast(1.03); }
+.hero-photo::after, .hero-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 224, 140, .10), rgba(194, 78, 12, .22)); pointer-events: none; }
+.hero-photo-label { position: absolute; left: 14px; top: 14px; z-index: 2; padding: 7px 12px; border-radius: var(--mf-pill); background: rgba(255, 249, 239, .94); font-size: 13px; font-weight: 700; }
+.hero-art-disc, .hero-art-slice { transition: opacity .35s, left .45s var(--mf-ease), right .45s var(--mf-ease), top .45s var(--mf-ease); }
+.hero-art-inner.has-photo .hero-art-disc { opacity: 0; }
+.hero-art-inner.has-photo .hero-art-slice { left: -10%; right: 38%; top: 60%; z-index: 3; }
+.hero-art-inner.has-photo .hero-art-tag { display: none; }
+.hero-banner { display: none; }
 @media (max-width: 760px) {
+  .hero-banner.is-on { display: block; position: relative; height: 128px; margin-bottom: 14px; border-radius: 20px; overflow: hidden; background: var(--mf-vanilla); }
+  .hero-banner .hero-photo-label { left: 10px; top: auto; bottom: 10px; }
   .hero-art { display: none; }
   .hero { padding-top: 8px; }
 }
@@ -125,6 +138,32 @@
 @media (max-width: 640px) {
   .map-box { height: 62vh; flex-basis: 100%; }
   .map-list { max-height: none; }
+}
+
+/* ---------- Explorer par ville ---------- */
+.cities { padding-top: 44px; }
+.cities-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.cities-head .section-title { margin: 0; }
+.cities-head p { margin: 0; color: var(--mf-muted); font-size: 15px; }
+.cities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.city-card { position: relative; aspect-ratio: 4 / 3; border: none; padding: 0; border-radius: 22px; overflow: hidden; background: var(--mf-gold); color: var(--mf-white); text-align: left; cursor: pointer; transition: transform .25s var(--mf-ease), box-shadow .25s; }
+.city-card:hover { transform: translateY(-3px); box-shadow: 0 22px 38px -24px rgba(150, 70, 10, .55); }
+.city-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) sepia(.14) contrast(1.03); transition: transform .6s var(--mf-ease); }
+.city-card:hover img { transform: scale(1.06); }
+.city-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(36, 28, 23, 0) 38%, rgba(36, 28, 23, .78)); }
+.city-card-txt { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; }
+.city-card-txt strong { display: block; font-family: var(--mf-display); font-weight: 800; font-size: 26px; letter-spacing: -0.03em; line-height: 1.05; }
+.city-card-txt span { display: block; margin-top: 2px; font-size: 13px; opacity: .92; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.city-card-count { position: absolute; right: 12px; top: 12px; z-index: 1; padding: 5px 10px; border-radius: var(--mf-pill); background: rgba(255, 249, 239, .94); color: var(--mf-ink); font-size: 12px; font-weight: 700; }
+.city-card.no-photo { color: var(--mf-ink); }
+.city-card.no-photo::after { display: none; }
+.city-card.no-photo .slice { position: absolute; right: -10px; top: 18%; width: 62%; opacity: .9; }
+.city-card.is-on { outline: 3px solid var(--mf-caramel); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .cities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .city-card-txt { left: 12px; right: 12px; bottom: 10px; }
+  .city-card-txt strong { font-size: 20px; }
+  .city-card-count { display: none; }
 }
 
 /* ---------- Bas de page ---------- */

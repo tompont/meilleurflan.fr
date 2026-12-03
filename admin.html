@@ -92,9 +92,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);fon
   <div class="login-box">
     <div class="login-logo">Meilleur<em>Flan</em>.fr <span>Admin</span></div>
     <div class="login-sub">Espace de modération</div>
-    <input type="password" id="pwd-input" placeholder="Mot de passe" onkeydown="if(event.key==='Enter')login()">
-    <button class="login-btn" onclick="login()">Accéder</button>
-    <div class="login-error" id="login-error">Mot de passe incorrect.</div>
+    <button class="login-btn" id="login-btn" onclick="login()">Se connecter avec Google</button>
+    <div class="login-error" id="login-error"></div>
   </div>
 </div>
 
@@ -102,7 +101,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);fon
 <div class="app" id="app">
   <div class="app-header">
     <div class="app-logo">Meilleur<em>Flan</em>.fr <span>Admin</span></div>
-    <button class="logout-btn" onclick="logout()">Déconnexion</button>
+    <div style="display:flex;gap:8px">
+      <button class="logout-btn" onclick="exportCsv()">Exporter (CSV)</button>
+      <button class="logout-btn" onclick="logout()">Déconnexion</button>
+    </div>
   </div>
 
   <div class="tabs">
@@ -136,9 +138,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);fon
 <!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script>
-// ── MOT DE PASSE ADMIN (à changer) ──
-const ADMIN_PASSWORD = 'flan2026';
+// Comptes Google autorisés à modérer (doit correspondre à firestore.rules)
+const ADMIN_EMAILS = ['tpontegnier@gmail.com'];
 
 firebase.initializeApp({
   apiKey:"AIzaSyC8ggwK5WfFGmpjzaHuxc-tkwRnKUm-C94",
@@ -154,41 +157,48 @@ let allFlans = [];
 let allPhotos = [];
 let unsubscribe = null;
 
-function login(){
-  const pwd = document.getElementById('pwd-input').value;
-  if(pwd === ADMIN_PASSWORD){
-    document.getElementById('login-wrap').style.display='none';
-    document.getElementById('app').style.display='block';
-    sessionStorage.setItem('mf_admin','1');
-    startListening();
-  } else {
-    document.getElementById('login-error').style.display='block';
-    document.getElementById('pwd-input').value='';
-    document.getElementById('pwd-input').focus();
+const auth = firebase.auth();
+let photoUnsub = null;
+
+function showLoginError(msg){
+  const el=document.getElementById('login-error');
+  el.textContent=msg; el.style.display=msg?'block':'none';
+}
+async function login(){
+  showLoginError('');
+  try{
+    await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+  }catch(e){
+    if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){
+      auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());
+    }else if(e.code!=='auth/popup-closed-by-user'){
+      showLoginError('Connexion impossible : '+(e.message||e.code));
+    }
   }
 }
+function logout(){ auth.signOut(); }
 
-function logout(){
-  sessionStorage.removeItem('mf_admin');
-  if(unsubscribe) unsubscribe();
-  document.getElementById('app').style.display='none';
-  document.getElementById('login-wrap').style.display='flex';
-  document.getElementById('pwd-input').value='';
-}
-
-// Auto-login si déjà connecté dans la session
-if(sessionStorage.getItem('mf_admin')==='1'){
-  document.getElementById('login-wrap').style.display='none';
-  document.getElementById('app').style.display='block';
-  startListening();
-}
+auth.onAuthStateChanged(user=>{
+  const ok = user && ADMIN_EMAILS.includes((user.email||'').toLowerCase());
+  if(ok){
+    document.getElementById('login-wrap').style.display='none';
+    document.getElementById('app').style.display='block';
+    if(!unsubscribe) startListening();
+  }else{
+    if(unsubscribe){ unsubscribe(); unsubscribe=null; }
+    if(photoUnsub){ photoUnsub(); photoUnsub=null; }
+    document.getElementById('app').style.display='none';
+    document.getElementById('login-wrap').style.display='flex';
+    if(user){ showLoginError("Ce compte Google n'a pas accès à l'admin."); auth.signOut(); }
+  }
+});
 
 function startListening(){
   unsubscribe = db.collection('flans').orderBy('ts','desc').onSnapshot(snap=>{
     allFlans = snap.docs.map(d=>({id:d.id,...d.data()}));
     renderAll();
   });
-  db.collection('photos').where('approved','==',false).onSnapshot(snap=>{
+  photoUnsub = db.collection('photos').where('approved','==',false).onSnapshot(snap=>{
     allPhotos = snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);
     renderPhotos();
   }, ()=>{ document.getElementById('list-photos').innerHTML='<div class="empty-state">Lecture des photos impossible : vérifie les règles Firestore de la collection « photos ».</div>'; });
@@ -215,6 +225,18 @@ function renderAll(){
   renderList('list-all', allFlans, 'all');
   document.getElementById('badge-noaddr').textContent = allFlans.filter(f=>typeof f.lat!=='number').length;
   renderPhotos();
+}
+
+function exportCsv(){
+  const cols=['id','boulangerie','nom','ville','quartier','adresse','lat','lng','prix','appareil','pate','likes','approved','reported','comment','date','ts','photo'];
+  const cell=v=>{ const t=v==null?'':String(v); return /[";\n,]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t; };
+  const rows=[cols.join(',')].concat(allFlans.map(f=>cols.map(c=>cell(f[c])).join(',')));
+  const blob=new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='meilleurflan-flans-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 
 function renderPhotos(){

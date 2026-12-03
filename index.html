@@ -81,6 +81,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="mf-wrap hero">
   <div class="hero-text">
+    <div class="hero-banner" id="hero-banner" aria-hidden="true"></div>
     <p class="hero-eyebrow" id="hero-eyebrow">&nbsp;</p>
     <h1 class="mf-display hero-title" id="hero-title">Le meilleur flan de France ?<span class="hero-answer">Ça arrive…</span></h1>
 
@@ -101,7 +102,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <div class="hero-art" aria-hidden="true">
-    <div class="hero-art-inner">
+    <div class="hero-art-inner" id="hero-art">
+      <div class="hero-photo" id="hero-photo"></div>
       <div class="hero-art-disc"></div>
       <div class="hero-art-slice mf-jiggle" data-slice="hero"></div>
       <span class="hero-art-tag">100 % flan, 0 % flamby</span>
@@ -171,6 +173,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </main>
 
+<section class="mf-wrap cities" id="cities-section" hidden>
+  <div class="cities-head">
+    <h2 class="mf-display section-title">Explorer par ville</h2>
+    <p>Chaque ville a son classement, mis à jour à chaque miam.</p>
+  </div>
+  <div class="cities-grid" id="cities-grid"></div>
+</section>
+
 <section class="mf-wrap cta-grid" id="guides">
   <div class="cta-add">
     <div>
@@ -195,7 +205,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <footer class="ft">
   <div class="mf-wrap">
     <span>Aucun flan n'a été maltraité pendant la création de ce site.</span>
-    <span>MeilleurFlan.fr · classement participatif</span>
+    <span>MeilleurFlan.fr · classement participatif · Photos de villes : Unsplash</span>
   </div>
 </footer>
 
@@ -303,6 +313,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <input type="file" accept="image/*" id="photo-only" class="sr-only" aria-hidden="true" tabindex="-1">
 
 <div class="mf-toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Alertes mail : Netlify détecte ce formulaire et transfère chaque envoi par e-mail -->
+<form name="alerte" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="text" name="type">
+  <input type="text" name="boulangerie">
+  <input type="text" name="ville">
+  <input type="text" name="details">
+  <input type="text" name="bot-field">
+</form>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>

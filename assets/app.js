@@ -47,6 +47,21 @@ const CITY_COORDS = {
 };
 const FRANCE = [46.6, 2.3];
 
+// Photos de villes (Unsplash, licence libre). Clé = nom de ville normalisé.
+const CITY_PHOTOS = {
+  lyon: 'photo-1602087594298-706ccc894bfd',
+  paris: 'photo-1547566420-c0036b49cb8d',
+  bordeaux: 'photo-1536005566535-fc9a7a68f4c1',
+  marseille: 'photo-1566838217578-1903568a76d9',
+  grenoble: 'photo-1580920950500-597f23bd6f72',
+  rennes: 'photo-1724515832561-9b7ebce14228',
+  nantes: 'photo-1676283898167-addc4238bee8',
+  toulouse: 'photo-1758966108214-d76b8336ab38',
+  lille: 'photo-1608651422537-da1f24fdc6fe',
+  strasbourg: 'photo-1763494629782-decd80db3604',
+  nice: 'photo-1643914729809-4aa59fdc4c17'
+};
+
 /* =========================================================================
    Outils
    ========================================================================= */
@@ -83,6 +98,10 @@ const ICO_SHOP = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" st
 const ICO_PIN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
 const ICO_FLAN = '<svg width="18" height="18" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 22 L35 17 L35 28 L5 33 Z" fill="#FFE3A3"/><path d="M5 22 L21 11 Q31 11 35 17 Z" fill="#D9772A"/></svg>';
 
+function cityPhoto(ville, w, h) {
+  const id = CITY_PHOTOS[norm(ville)];
+  return id ? `https://images.unsplash.com/${id}?w=${w}&h=${h}&fit=crop&auto=format&q=70` : '';
+}
 function imgUrl(url, w, h) {
   if (!url) return '';
   return url.includes('/upload/') ? url.replace('/upload/', `/upload/c_fill,g_auto,w_${w},h_${h},q_auto,f_auto/`) : url;
@@ -216,7 +235,9 @@ const goUrl = (f) => (typeof f.lat === 'number'
    ========================================================================= */
 function render() {
   renderHero();
+  renderHeroPhoto();
   renderChips();
+  renderCities();
   renderToolbar();
   if (S.view === 'list') renderList(); else renderMap();
 }
@@ -239,6 +260,50 @@ function renderHero() {
   document.title = S.city === 'all'
     ? 'MeilleurFlan.fr — Le classement des meilleurs flans pâtissiers de France'
     : `Meilleur flan à ${S.city} — le classement MeilleurFlan.fr`;
+}
+
+let heroPhotoCity = null;
+function renderHeroPhoto() {
+  const city = S.city === 'all' ? null : S.city;
+  const n = city ? visible().filter(inCity).length : 0;
+  const key = `${city}|${n}`;
+  if (key === heroPhotoCity) return;
+  const sameCity = heroPhotoCity && heroPhotoCity.split('|')[0] === String(city);
+  heroPhotoCity = key;
+  const art = $('#hero-art'), box = $('#hero-photo'), banner = $('#hero-banner');
+  const label = city ? `<span class="hero-photo-label">${esc(city)}${n ? ` · ${n} flan${n > 1 ? 's' : ''}` : ''}</span>` : '';
+  const big = city ? cityPhoto(city, 720, 720) : '';
+  const wide = city ? cityPhoto(city, 900, 300) : '';
+  if (!sameCity) box.classList.remove('is-on');
+  art.classList.toggle('has-photo', !!big);
+  banner.classList.toggle('is-on', !!wide);
+  box.innerHTML = big ? `<img src="${big}" alt="" data-city-img>${label}` : '';
+  banner.innerHTML = wide ? `<img src="${wide}" alt="" data-city-img>${label}` : '';
+  if (big) {
+    const img = box.querySelector('img');
+    const show = () => box.classList.add('is-on');
+    if (img.complete) show(); else img.addEventListener('load', show, { once: true });
+  }
+}
+
+function renderCities() {
+  const cities = cityList();
+  const sec = $('#cities-section');
+  sec.hidden = cities.length < 2;
+  if (sec.hidden) return;
+  const tops = {};
+  visible().slice().sort(byLikes).forEach((f) => { const k = norm(f.ville); if (!tops[k]) tops[k] = f; });
+  $('#cities-grid').innerHTML = cities.slice(0, 8).map((c) => {
+    const ph = cityPhoto(c.name, 480, 360);
+    const top = tops[norm(c.name)];
+    const on = norm(c.name) === norm(S.city);
+    return `
+      <button type="button" class="city-card ${ph ? '' : 'no-photo'} ${on ? 'is-on' : ''}" data-city="${esc(c.name)}" data-scroll-top aria-label="Classement de ${esc(c.name)}, ${c.count} flan${c.count > 1 ? 's' : ''}">
+        ${ph ? `<img src="${ph}" alt="" loading="lazy" data-city-img>` : SLICE}
+        <span class="city-card-count">${c.count} flan${c.count > 1 ? 's' : ''}</span>
+        <span class="city-card-txt"><strong>${esc(c.name)}</strong>${top ? `<span>N°1 : ${esc(top.boulangerie)}</span>` : ''}</span>
+      </button>`;
+  }).join('');
 }
 
 function renderChips() {
@@ -646,6 +711,12 @@ async function share(f) {
   try { await navigator.clipboard.writeText(`${text}\n${url}`); toast('Lien copié !'); } catch (e) { toast(url); }
 }
 
+/* Alerte mail (Netlify Forms) : n'empêche jamais l'envoi si elle échoue */
+function notify(type, data) {
+  const body = new URLSearchParams({ 'form-name': 'alerte', type, ...data, details: `${data.details || ''}\nÀ modérer : https://meilleurflan.fr/admin` });
+  fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() }).catch(() => {});
+}
+
 /* =========================================================================
    Photos (Cloudinary + modération)
    ========================================================================= */
@@ -673,6 +744,8 @@ async function uploadPhoto(file, flanId) {
   if (!r.ok) throw new Error('envoi refusé');
   const d = await r.json();
   await db.collection('photos').add({ flanId, url: d.secure_url, publicId: d.public_id, ts: Date.now(), approved: false });
+  const f = S.flans.find((x) => x.id === flanId) || {};
+  notify('Nouvelle photo', { boulangerie: f.boulangerie || (A.place && A.place.name) || '?', ville: f.ville || (A.place && A.place.ville) || '', details: d.secure_url });
   return d.secure_url;
 }
 let photoTarget = null;
@@ -960,6 +1033,11 @@ async function publish() {
   Object.assign(doc, { likes: 0, reported: false, beenCount: 0, approved: false });
   try {
     const ref = await db.collection('flans').add(doc);
+    notify('Nouveau flan', {
+      boulangerie: doc.boulangerie,
+      ville: doc.ville || '',
+      details: [doc.nom, doc.adresse, prixInfo(doc.prix).l, doc.appareil, pateShort(doc.pate), doc.comment && `« ${doc.comment} »`].filter(Boolean).join(' · ')
+    });
     let photoMsg = '';
     if (A.file && photosOn()) {
       try { await uploadPhoto(A.file, ref.id); } catch (e) { photoMsg = ' La photo n\'est pas passée, tu pourras la rajouter plus tard.'; }
@@ -999,7 +1077,11 @@ document.addEventListener('click', (e) => {
     return;
   }
   const city = t.closest('[data-city]');
-  if (city) { setCity(city.dataset.city); return; }
+  if (city) {
+    setCity(city.dataset.city);
+    if (city.hasAttribute('data-scroll-top')) window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
   const sort = t.closest('[data-sort]');
   if (sort) {
     const v = sort.dataset.sort;
@@ -1055,6 +1137,17 @@ document.addEventListener('click', (e) => {
   const exPhoto = t.closest('[data-ex-photo]');
   if (exPhoto) { askPhoto(exPhoto.dataset.exPhoto); return; }
 });
+
+document.addEventListener('error', (e) => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || !img.hasAttribute('data-city-img')) return;
+  const card = img.closest('.city-card');
+  if (card) { card.classList.add('no-photo'); img.outerHTML = SLICE; return; }
+  const banner = img.closest('.hero-banner');
+  if (banner) banner.classList.remove('is-on');
+  $('#hero-art').classList.remove('has-photo');
+  img.remove();
+}, true);
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {

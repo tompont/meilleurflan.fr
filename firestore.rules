@@ -1,0 +1,75 @@
+rules_version = '2';
+
+// Règles de sécurité Firestore de MeilleurFlan.
+// À copier dans la console Firebase : Firestore Database → Règles → Publier.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['tpontegnier@gmail.com'];
+    }
+
+    function shortString(v, max) {
+      return v is string && v.size() <= max;
+    }
+
+    function onlyChanges(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+
+    function stepOf(field) {
+      return request.resource.data[field] - resource.data[field];
+    }
+
+    match /flans/{flanId} {
+      allow read: if true;
+
+      // Un visiteur peut proposer un flan : il arrive en attente, sans miam.
+      allow create: if isAdmin() || (
+        request.resource.data.keys().hasOnly([
+          'nom', 'boulangerie', 'ville', 'adresse', 'quartier', 'lat', 'lng', 'osmId',
+          'prix', 'appareil', 'pate', 'comment', 'date', 'ts',
+          'likes', 'reported', 'beenCount', 'approved'
+        ])
+        && request.resource.data.keys().hasAll(['boulangerie', 'ville', 'prix', 'appareil', 'pate'])
+        && shortString(request.resource.data.boulangerie, 80)
+        && shortString(request.resource.data.ville, 60)
+        && shortString(request.resource.data.get('nom', ''), 80)
+        && shortString(request.resource.data.get('comment', ''), 200)
+        && shortString(request.resource.data.get('adresse', ''), 200)
+        && request.resource.data.likes == 0
+        && request.resource.data.reported == false
+        && request.resource.data.approved == false
+        && request.resource.data.get('beenCount', 0) == 0
+      );
+
+      // Un visiteur peut seulement : ajouter ou retirer un miam, signaler, dire « j'y suis allé ».
+      allow update: if isAdmin()
+        || (onlyChanges(['likes']) && (stepOf('likes') == 1 || stepOf('likes') == -1) && request.resource.data.likes >= 0)
+        || (onlyChanges(['reported']) && request.resource.data.reported == true)
+        || (onlyChanges(['beenCount']) && stepOf('beenCount') == 1);
+
+      allow delete: if isAdmin();
+    }
+
+    match /photos/{photoId} {
+      allow read: if isAdmin() || resource.data.approved == true;
+
+      // Une photo envoyée arrive en attente de validation.
+      allow create: if request.resource.data.keys().hasOnly(['flanId', 'url', 'publicId', 'ts', 'approved'])
+        && request.resource.data.flanId is string
+        && request.resource.data.url is string
+        && request.resource.data.url.matches('https://res[.]cloudinary[.]com/.*')
+        && request.resource.data.approved == false;
+
+      allow update, delete: if isAdmin();
+    }
+
+    // Tout le reste est fermé.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
