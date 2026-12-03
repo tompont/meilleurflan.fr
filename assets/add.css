@@ -55,7 +55,7 @@
 .add-excard-head { display: flex; gap: 12px; align-items: center; }
 .add-excard-thumb { flex: none; width: 60px; height: 60px; border-radius: 14px; background: var(--mf-vanilla); overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .add-excard-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.add-excard-thumb .slice { width: 50px; }
+.add-excard-thumb .mf-photo-todo { width: 100%; height: 100%; background: var(--mf-butter); }
 .add-excard strong { font-family: var(--mf-display); font-size: 18px; letter-spacing: -0.02em; }
 .add-excard small { display: block; font-size: 13px; color: var(--mf-muted); }
 .add-excard-actions { display: flex; gap: 8px; margin-top: 12px; }
@@ -88,8 +88,8 @@
 .add-name .mf-input { margin-top: 4px; }
 
 .add-done { align-items: center; justify-content: center; text-align: center; }
-.add-done-art { width: 200px; height: 200px; border-radius: 50%; background: var(--mf-gold); display: flex; align-items: center; justify-content: center; flex: none; }
-.add-done-art .slice { width: 170px; filter: drop-shadow(0 14px 12px rgba(150, 70, 10, .25)); }
+.add-done-art { width: 180px; height: 180px; border-radius: 50%; overflow: hidden; flex: none; border: 6px solid #FFFFFF; box-shadow: 0 14px 30px -14px rgba(60, 30, 0, .5); transform: rotate(-6deg); }
+.add-done-art img { width: 100%; height: 100%; object-fit: cover; }
 .add-done .add-title { font-size: 32px; margin-top: 10px; }
 .add-done .add-sub { max-width: 300px; }
 .add-done-actions { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }

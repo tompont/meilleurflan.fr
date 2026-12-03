@@ -28,14 +28,14 @@ const PRIX = [
   { v: 'Plus de 5€', l: '> 5 €', n: 5.5 }
 ];
 const TEXTURES = [
-  { v: 'Crémeux', h: 'Ça tremblote' },
+  { v: 'Crémeux', h: 'Souple, tremblant' },
   { v: 'Classique', h: 'Ferme et fondant' },
-  { v: 'Compact', h: 'Bien dense' },
-  { v: 'Coulant', h: 'Prévoir une serviette' }
+  { v: 'Compact', h: 'Dense, se tient bien' },
+  { v: 'Coulant', h: 'Cœur presque liquide' }
 ];
 const PATES = [
-  { v: 'Feuilletée et croustillante', l: 'Feuilletée', h: 'Ça fait crac' },
-  { v: 'Brisée et beurrée', l: 'Brisée', h: 'Fondante et beurrée' }
+  { v: 'Feuilletée et croustillante', l: 'Feuilletée', h: 'Croustillante' },
+  { v: 'Brisée et beurrée', l: 'Brisée', h: 'Sablée, beurrée' }
 ];
 const PAGE = 7;
 const NEAR_KM = 30;
@@ -90,8 +90,9 @@ const prixInfo = (v) => PRIX.find((p) => p.v === v) || { v, l: v || '?', n: 99 }
 const pateShort = (v) => (PATES.find((p) => p.v === v) || { l: v || '' }).l;
 const hashNum = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
 
-const SLICE = '<svg class="slice" viewBox="0 40 260 140" aria-hidden="true"><path d="M40 118 L236 92 L236 142 L40 168 Z" fill="#FFEDB8" stroke="#D9913F" stroke-width="2" stroke-linejoin="round"/><path d="M40 156 L236 130 L236 142 L40 168 Z" fill="#E9AE62"/><path d="M236 92 Q248 102 246 120 L246 134 Q244 140 236 142 Z" fill="#E2A257"/><path d="M40 118 L150 58 Q205 54 236 92 Z" fill="#D9772A"/><path d="M150 58 Q205 54 236 92" stroke="#EDB66C" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="110" cy="84" r="5" fill="#8A3508" opacity=".4"/><circle cx="170" cy="74" r="4" fill="#8A3508" opacity=".4"/><circle cx="200" cy="86" r="3" fill="#F3A55A"/><circle cx="96" cy="136" r="2" fill="#3A2412" opacity=".45"/><circle cx="160" cy="128" r="2" fill="#3A2412" opacity=".45"/></svg>';
-const SLICE_HERO = '<svg viewBox="0 0 260 200" style="width:100%;filter:drop-shadow(0 22px 18px rgba(150,70,10,.28))" aria-hidden="true"><defs><linearGradient id="hCut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3CC"/><stop offset="1" stop-color="#FFD780"/></linearGradient><linearGradient id="hTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E58A3A"/><stop offset="1" stop-color="#C9651F"/></linearGradient><pattern id="hBurn" width="26" height="18" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="4" fill="#8A3508" opacity=".45"/><circle cx="18" cy="12" r="2.6" fill="#F3A55A" opacity=".75"/></pattern></defs><path d="M40 118 L236 92 L236 142 L40 168 Z" fill="url(#hCut)" stroke="#D9913F" stroke-width="1.2" stroke-linejoin="round"/><path d="M40 156 L236 130 L236 142 L40 168 Z" fill="#E9AE62"/><path d="M236 92 Q248 102 246 120 L246 134 Q244 140 236 142 Z" fill="#E2A257" stroke="#D9913F" stroke-width="1.2" stroke-linejoin="round"/><path d="M40 118 L150 58 Q205 54 236 92 Z" fill="url(#hTop)"/><path d="M40 118 L150 58 Q205 54 236 92 Z" fill="url(#hBurn)"/><path d="M150 58 Q205 54 236 92" stroke="#EDB66C" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="80" cy="132" r="1.6" fill="#3A2412" opacity=".55"/><circle cx="120" cy="140" r="1.4" fill="#3A2412" opacity=".5"/><circle cx="158" cy="122" r="1.6" fill="#3A2412" opacity=".55"/><circle cx="196" cy="130" r="1.4" fill="#3A2412" opacity=".5"/></svg>';
+const FLAN_IMG = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Flan_Parisien%2C_Ludivine_Paris%2C_Los_Angeles_20250625_151737.jpg/330px-Flan_Parisien%2C_Ludivine_Paris%2C_Los_Angeles_20250625_151737.jpg';
+const ICO_CAM = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const PHOTO_TODO = `<div class="mf-photo-todo">${ICO_CAM}<span>Photo à venir</span></div>`;
 const HEART = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9.5C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 7C19.5 16.4 12 21 12 21z"/></svg>';
 const ICO_GO = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z"/></svg>';
 const ICO_SHOP = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16l-1 10H5z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
@@ -117,7 +118,7 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('is-on'), 2600);
 }
 function confetti(x, y, n = 18) {
-  const colors = ['#F29A4A', '#FFE08C', '#E2456B', '#C24E0C', '#FFF1CF', '#241C17'];
+  const colors = ['#F5C451', '#FBD5C4', '#E2456B', '#CFE6D4', '#D3E5F5', '#2B2A28'];
   for (let i = 0; i < n; i++) {
     const el = document.createElement('div');
     el.className = 'mf-confetti';
@@ -235,73 +236,121 @@ const goUrl = (f) => (typeof f.lat === 'number'
    ========================================================================= */
 function render() {
   renderHero();
-  renderHeroPhoto();
   renderChips();
   renderCities();
   renderToolbar();
   if (S.view === 'list') renderList(); else renderMap();
 }
 
+const TINTS = [
+  { bg: '#FBE7B0', deep: '#E0A12B' }, { bg: '#FBD5C4', deep: '#E07B39' }, { bg: '#CFE6D4', deep: '#4E9A62' },
+  { bg: '#E6D9F2', deep: '#8A63B8' }, { bg: '#D3E5F5', deep: '#4C86BE' }, { bg: '#F9D3DE', deep: '#C9506F' }
+];
+const tintOf = (ville) => {
+  const i = cityList().findIndex((c) => norm(c.name) === norm(ville));
+  return TINTS[(i < 0 ? hashNum(norm(ville)) : i) % TINTS.length];
+};
+const topOf = (ville) => visible().filter((f) => norm(f.ville) === norm(ville)).sort(byLikes)[0];
+const votesOf = (ville) => visible().filter((f) => norm(f.ville) === norm(ville)).reduce((n, f) => n + (f.likes || 0), 0);
+
+const ROT_MS = 2600;
+let heroKey = '', heroCities = [], heroI = 0, heroTimer = null;
+
 function renderHero() {
-  const eyebrow = $('#hero-eyebrow');
-  const title = $('#hero-title');
-  if (!S.loaded) return;
-  const pool = visible().filter(inCity).sort(byLikes);
-  const where = S.city === 'all' ? 'France' : S.city;
-  const n = pool.length;
-  eyebrow.textContent = n
-    ? `${n} flan${n > 1 ? 's' : ''} goûté${n > 1 ? 's' : ''} ${S.city === 'all' ? 'en France' : `à ${S.city}`}. Pour la science.`
-    : `Pas encore de flan noté à ${where}.`;
-  const top = pool[0];
-  const answer = top
-    ? `C'est chez <a href="#flan-${esc(top.id)}" data-open="${esc(top.id)}">${esc(top.boulangerie)}</a>${S.city === 'all' ? `, à ${esc(top.ville)}` : ''}.`
-    : 'À toi de nous le dire.';
-  title.innerHTML = `Le meilleur flan de ${esc(where)} ?<span class="hero-answer">${answer}</span>`;
   document.title = S.city === 'all'
     ? 'MeilleurFlan.fr — Le classement des meilleurs flans pâtissiers de France'
     : `Meilleur flan à ${S.city} — le classement MeilleurFlan.fr`;
+  if (!S.loaded) return;
+  const withPhoto = cityList().filter((c) => cityPhoto(c.name, 10, 10));
+  let cities;
+  if (S.city === 'all') cities = withPhoto.slice(0, 5).map((c) => c.name);
+  else cities = [S.city, ...withPhoto.map((c) => c.name).filter((n) => norm(n) !== norm(S.city))].slice(0, 3);
+  const key = `${S.city}|${cities.join(',')}|${cities.map((c) => (topOf(c) || {}).id).join(',')}`;
+  if (key !== heroKey) {
+    heroKey = key;
+    heroCities = cities;
+    heroI = 0;
+    buildHero();
+  }
+  updateVotes();
+  clearInterval(heroTimer);
+  if (S.city === 'all' && heroCities.length > 1) heroTimer = setInterval(stepHero, ROT_MS);
 }
 
-let heroPhotoCity = null;
-function renderHeroPhoto() {
-  const city = S.city === 'all' ? null : S.city;
-  const n = city ? visible().filter(inCity).length : 0;
-  const key = `${city}|${n}`;
-  if (key === heroPhotoCity) return;
-  const sameCity = heroPhotoCity && heroPhotoCity.split('|')[0] === String(city);
-  heroPhotoCity = key;
-  const art = $('#hero-art'), box = $('#hero-photo'), banner = $('#hero-banner');
-  const label = city ? `<span class="hero-photo-label">${esc(city)}${n ? ` · ${n} flan${n > 1 ? 's' : ''}` : ''}</span>` : '';
-  const big = city ? cityPhoto(city, 720, 720) : '';
-  const wide = city ? cityPhoto(city, 900, 300) : '';
-  if (!sameCity) box.classList.remove('is-on');
-  art.classList.toggle('has-photo', !!big);
-  banner.classList.toggle('is-on', !!wide);
-  box.innerHTML = big ? `<img src="${big}" alt="" data-city-img>${label}` : '';
-  banner.innerHTML = wide ? `<img src="${wide}" alt="" data-city-img>${label}` : '';
-  if (big) {
-    const img = box.querySelector('img');
-    const show = () => box.classList.add('is-on');
-    if (img.complete) show(); else img.addEventListener('load', show, { once: true });
+function buildHero() {
+  const title = $('#hero-title');
+  const words = S.city === 'all' ? heroCities : [S.city];
+  if (!words.length) {
+    title.innerHTML = 'Le meilleur flan de France<span class="hero-sub">Ajoute le premier.</span>';
+  } else {
+    const city = words.map((c, k) => `<span class="hero-city ${k ? 'is-out is-next' : ''}" style="background:${tintOf(c).bg}" data-city="${esc(c)}">${esc(c)}</span>`).join('');
+    const top = words.map((c, k) => {
+      const f = topOf(c);
+      return `<span class="${k ? 'is-out is-next' : ''}">${f
+        ? `<a href="#flan-${esc(f.id)}" data-open="${esc(f.id)}" style="text-decoration-color:${tintOf(c).deep}">${esc(f.boulangerie)}</a>`
+        : 'à découvrir'}</span>`;
+    }).join('');
+    title.innerHTML = `Le meilleur flan de <span class="rot rot-city">${city}</span><span class="hero-sub">est chez <span class="rot rot-top">${top}</span></span>`;
+    title.setAttribute('aria-label', S.city === 'all' ? 'Le meilleur flan de ta ville' : `Le meilleur flan de ${S.city}`);
   }
+  $('#collage').innerHTML = heroCities.map((c) => `
+    <figure class="polaroid" data-pol="${esc(c)}">
+      <img src="${cityPhoto(c, 520, 650)}" alt="" data-city-img>
+      <figcaption>${esc(c)}</figcaption>
+    </figure>`).join('');
+  placeCollage();
+}
+
+function placeCollage() {
+  const n = heroCities.length;
+  $$('#collage .polaroid').forEach((el, k) => {
+    const d = (k - heroI + n) % n;
+    const slot = d === 0 ? 's2' : d === 1 ? 's1' : d === 2 ? 's0' : 'is-hidden';
+    el.className = `polaroid ${slot}`;
+  });
+}
+
+function stepHero() {
+  if (document.hidden || !heroCities.length) return;
+  const n = heroCities.length;
+  const prev = heroI;
+  heroI = (heroI + 1) % n;
+  $$('#hero-title .rot').forEach((rot) => {
+    const items = rot.children;
+    const old = items[prev], cur = items[heroI];
+    if (!old || !cur) return;
+    old.classList.add('is-out', 'is-prev');
+    cur.classList.remove('is-out', 'is-next', 'is-prev');
+    setTimeout(() => { if (old.classList.contains('is-out')) old.classList.replace('is-prev', 'is-next'); }, 500);
+  });
+  placeCollage();
+  updateVotes();
+}
+
+function updateVotes() {
+  const c = S.city === 'all' ? heroCities[heroI] : S.city;
+  const el = $('#stk-votes');
+  if (!c) { el.hidden = true; return; }
+  const v = votesOf(c);
+  el.hidden = !v;
+  el.innerHTML = `${HEART}<span>${v} vote${v > 1 ? 's' : ''} à ${esc(c)}</span>`;
 }
 
 function renderCities() {
   const cities = cityList();
-  const sec = $('#cities-section');
+  const sec = $('#villes');
   sec.hidden = cities.length < 2;
   if (sec.hidden) return;
   const tops = {};
   visible().slice().sort(byLikes).forEach((f) => { const k = norm(f.ville); if (!tops[k]) tops[k] = f; });
-  $('#cities-grid').innerHTML = cities.slice(0, 8).map((c) => {
-    const ph = cityPhoto(c.name, 480, 360);
+  $('#cities-grid').innerHTML = cities.slice(0, 6).map((c) => {
+    const ph = cityPhoto(c.name, 420, 560);
     const top = tops[norm(c.name)];
     const on = norm(c.name) === norm(S.city);
     return `
-      <button type="button" class="city-card ${ph ? '' : 'no-photo'} ${on ? 'is-on' : ''}" data-city="${esc(c.name)}" data-scroll-top aria-label="Classement de ${esc(c.name)}, ${c.count} flan${c.count > 1 ? 's' : ''}">
-        ${ph ? `<img src="${ph}" alt="" loading="lazy" data-city-img>` : SLICE}
-        <span class="city-card-count">${c.count} flan${c.count > 1 ? 's' : ''}</span>
-        <span class="city-card-txt"><strong>${esc(c.name)}</strong>${top ? `<span>N°1 : ${esc(top.boulangerie)}</span>` : ''}</span>
+      <button type="button" class="city-card ${ph ? '' : 'no-photo'} ${on ? 'is-on' : ''}" style="--city:${tintOf(c.name).bg}" data-city="${esc(c.name)}" data-scroll-top aria-label="Classement de ${esc(c.name)}, ${c.count} flan${c.count > 1 ? 's' : ''}">
+        ${ph ? `<img src="${ph}" alt="" loading="lazy" data-city-img>` : ''}
+        <span class="city-card-txt"><strong>${esc(c.name)}</strong><span>${c.count} flan${c.count > 1 ? 's' : ''}${top ? ` · N°1 ${esc(top.boulangerie)}` : ''}</span></span>
       </button>`;
   }).join('');
 }
@@ -317,7 +366,7 @@ function renderChips() {
   }
   html += top.map((c) => {
     const on = norm(c.name) === norm(S.city);
-    return `<button type="button" class="mf-chip ${on ? 'is-on' : ''}" data-city="${esc(c.name)}" aria-pressed="${on}">${esc(c.name)} <small>${c.count}</small></button>`;
+    return `<button type="button" class="mf-chip ${on ? 'is-on' : ''}" style="${on ? '' : `background:${tintOf(c.name).bg}`}" data-city="${esc(c.name)}" aria-pressed="${on}">${esc(c.name)} <small>${c.count}</small></button>`;
   }).join('');
   const others = cities.slice(5);
   if (others.length) {
@@ -342,19 +391,19 @@ function renderToolbar() {
   pt.classList.toggle('is-on', !!S.pate);
 }
 
-function miamBtn(f, size = 'sm') {
+function voteBtn(f, size = 'sm') {
   const on = !!liked[f.id];
-  return `<button type="button" class="mf-btn mf-btn--miam mf-btn--${size} ${on ? 'is-on' : ''}" data-like="${esc(f.id)}" aria-pressed="${on}" aria-label="Miam ! ${f.likes || 0} miams">${HEART}<span>${f.likes || 0}</span></button>`;
+  return `<button type="button" class="mf-btn mf-btn--vote mf-btn--${size} ${on ? 'is-on' : ''}" data-like="${esc(f.id)}" aria-pressed="${on}" aria-label="Voter, ${f.likes || 0} votes">${HEART}<span>${f.likes || 0}</span></button>`;
 }
 
 function imgBlock(f, w, h) {
   return f.photo
     ? `<img class="photo" src="${esc(imgUrl(f.photo, w, h))}" alt="Flan de ${esc(f.boulangerie)}" loading="lazy">`
-    : SLICE;
+    : PHOTO_TODO;
 }
 
 function pcard(f, i) {
-  const bg = ['#FFE08C', '#FFF1CF', '#FFE7B8'][i] || '#FFF4DC';
+  const bg = ['#FBE7B0', '#FBD5C4', '#CFE6D4'][i] || '#F4ECDD';
   const d = distLabel(f);
   const meta = [f.nom, f.appareil, pateShort(f.pate)].filter(Boolean).map(esc).join(' · ');
   return `
@@ -363,14 +412,13 @@ function pcard(f, i) {
       ${imgBlock(f, 640, 400)}
       <span class="pcard-rank">${i + 1}</span>
       <span class="pcard-price">${esc(prixInfo(f.prix).l)}</span>
-      ${!f.photo && photosOn() ? '<span class="pcard-nophoto">Pas encore de photo</span>' : ''}
     </div>
     <div class="pcard-body">
       <h3 class="pcard-name">${esc(f.boulangerie)}</h3>
       <p class="pcard-meta">${meta}</p>
       <p class="pcard-where">${esc(placeLabel(f))}${d ? ` <span>· ${d}</span>` : ''}</p>
       <div class="pcard-actions">
-        ${miamBtn(f)}
+        ${voteBtn(f)}
         <div>
           <button type="button" class="mf-btn mf-btn--ghost mf-btn--sm" data-locate="${esc(f.id)}">Sur la carte</button>
           <a class="mf-btn mf-btn--caramel mf-btn--sm" href="${esc(goUrl(f))}" target="_blank" rel="noopener" data-go>Y aller</a>
@@ -413,9 +461,9 @@ function renderList() {
     const filtersOn = S.texture || S.pate || S.query;
     empty.innerHTML = `
       <div class="empty">
-        <div style="width:150px;margin:0 auto">${SLICE}</div>
+        <img src="${FLAN_IMG}" alt="">
         <h2 class="mf-display">${filtersOn ? 'Aucun flan avec ces critères' : `Pas encore de flan ${where}`}</h2>
-        <p>${filtersOn ? 'Essaie avec moins de filtres.' : 'Le premier qui en ajoute un gagne notre respect éternel.'}</p>
+        <p>${filtersOn ? 'Essaie avec moins de filtres.' : 'Ajoute le premier, il apparaîtra après vérification.'}</p>
         ${filtersOn
           ? '<button type="button" class="mf-btn mf-btn--ink" data-action="reset">Effacer les filtres</button>'
           : '<button type="button" class="mf-btn mf-btn--ink" data-action="add">Ajouter le premier flan</button>'}
@@ -446,8 +494,8 @@ function ensureMap() {
 }
 function pinIcon(n, on, top) {
   const size = on ? 46 : top ? 36 : 30;
-  const bg = on ? '#241C17' : top ? '#F29A4A' : '#FFFFFF';
-  const fg = on ? '#FFF9EF' : '#241C17';
+  const bg = on ? '#2B2A28' : top ? '#F5C451' : '#FFFFFF';
+  const fg = on ? '#FBF3E4' : '#2B2A28';
   return L.divIcon({
     className: '',
     html: `<div class="pin"><span style="width:${size}px;height:${size}px;background:${bg};color:${fg};font-size:${on ? 16 : 14}px">${n}</span><i></i></div>`,
@@ -496,7 +544,7 @@ function renderMapCard() {
   card.dataset.open = f.id;
   card.innerHTML = `
     <span class="map-card-rank">${i + 1}</span>
-    <div class="row-main"><strong>${esc(f.boulangerie)}</strong><span>${[placeLabel(f), d, prixInfo(f.prix).l, `${f.likes || 0} miams`].filter(Boolean).map(esc).join(' · ')}</span></div>
+    <div class="row-main"><strong>${esc(f.boulangerie)}</strong><span>${[placeLabel(f), d, prixInfo(f.prix).l, `${f.likes || 0} votes`].filter(Boolean).map(esc).join(' · ')}</span></div>
     <a class="mf-btn mf-btn--caramel" href="${esc(goUrl(f))}" target="_blank" rel="noopener" data-go>${ICO_GO}Y aller</a>`;
   card.classList.add('is-on');
 }
@@ -586,7 +634,7 @@ function renderSuggest() {
   if (!q) { box.classList.remove('is-open'); $('#q').setAttribute('aria-expanded', 'false'); sugItems = []; return; }
   const cities = cityList().filter((c) => norm(c.name).includes(q)).slice(0, 4).map((c) => ({ type: 'city', name: c.name, sub: `${c.count} flan${c.count > 1 ? 's' : ''}` }));
   const flans = visible().filter((f) => norm(`${f.boulangerie} ${f.nom}`).includes(q)).sort(byLikes).slice(0, 5)
-    .map((f) => ({ type: 'flan', id: f.id, name: f.boulangerie, sub: `${placeLabel(f)} · ${f.likes || 0} miams` }));
+    .map((f) => ({ type: 'flan', id: f.id, name: f.boulangerie, sub: `${placeLabel(f)} · ${f.likes || 0} votes` }));
   sugItems = [...cities, ...flans];
   if (!cities.length && raw.length >= 3) sugItems.push({ type: 'newcity', name: raw, sub: 'Voir cette ville' });
   sugIndex = -1;
@@ -693,7 +741,7 @@ function renderSheet(f) {
       ${f.comment ? `<p class="sheet-quote">« ${esc(f.comment)} »</p>` : ''}
       <div class="sheet-actions">
         <a class="mf-btn mf-btn--caramel mf-btn--lg" href="${esc(goUrl(f))}" target="_blank" rel="noopener">${ICO_GO}Y aller${d ? ` · ${d.replace('à ', '')}` : ''}</a>
-        ${miamBtn(f, 'lg')}
+        ${voteBtn(f, 'lg')}
         <button type="button" class="mf-btn mf-btn--ghost mf-btn--lg" data-share="${esc(f.id)}">Partager</button>
       </div>
       <div class="sheet-links">
@@ -705,7 +753,7 @@ function renderSheet(f) {
 async function share(f) {
   const url = f ? `https://meilleurflan.fr/?ville=${encodeURIComponent(f.ville)}#flan-${f.id}` : 'https://meilleurflan.fr';
   const text = f
-    ? `${f.boulangerie} (${f.ville}) : ${f.likes || 0} miams sur MeilleurFlan. Tu valides ?`
+    ? `${f.boulangerie} (${f.ville}) : ${f.likes || 0} votes sur MeilleurFlan.`
     : 'Le classement des meilleurs flans pâtissiers de France, voté par la communauté.';
   if (navigator.share) { try { await navigator.share({ title: 'MeilleurFlan.fr', text, url }); } catch (e) { /* annulé */ } return; }
   try { await navigator.clipboard.writeText(`${text}\n${url}`); toast('Lien copié !'); } catch (e) { toast(url); }
@@ -956,12 +1004,12 @@ function choosePlace(place) {
     $('#ex-list').innerHTML = here.map((f) => `
       <div class="add-excard">
         <div class="add-excard-head">
-          <div class="add-excard-thumb">${f.photo ? `<img src="${esc(imgUrl(f.photo, 120, 120))}" alt="">` : SLICE}</div>
-          <div><strong>${esc(f.nom || 'Flan pâtissier')}</strong><small>${f.approved === false ? 'En attente de validation' : `${esc(prixInfo(f.prix).l)} · ${f.likes || 0} miams`}</small></div>
+          <div class="add-excard-thumb">${f.photo ? `<img src="${esc(imgUrl(f.photo, 120, 120))}" alt="">` : `<span class="mf-photo-todo">${ICO_CAM}</span>`}</div>
+          <div><strong>${esc(f.nom || 'Flan pâtissier')}</strong><small>${f.approved === false ? 'En attente de validation' : `${esc(prixInfo(f.prix).l)} · ${f.likes || 0} votes`}</small></div>
         </div>
         ${f.approved === false ? '' : `
         <div class="add-excard-actions">
-          <button type="button" class="mf-btn mf-btn--miam" data-ex-miam="${esc(f.id)}">${HEART}${liked[f.id] ? 'Déjà miamé' : 'Miam !'}</button>
+          <button type="button" class="mf-btn mf-btn--vote" data-ex-miam="${esc(f.id)}">${HEART}${liked[f.id] ? 'Déjà voté' : 'Voter'}</button>
           ${photosOn() ? `<button type="button" class="mf-btn mf-btn--ghost" data-ex-photo="${esc(f.id)}">Ma photo</button>` : ''}
         </div>`}
       </div>`).join('');
@@ -1131,7 +1179,7 @@ document.addEventListener('click', (e) => {
   if (exMiam) {
     const id = exMiam.dataset.exMiam;
     if (!liked[id]) toggleLike(id);
-    done('Miam enregistré !', `${A.place.name} prend un point de plus au classement. Tu viens de faire avancer la science.`);
+    done('Vote enregistré', `${A.place.name} gagne un point au classement.`);
     return;
   }
   const exPhoto = t.closest('[data-ex-photo]');
@@ -1141,11 +1189,8 @@ document.addEventListener('click', (e) => {
 document.addEventListener('error', (e) => {
   const img = e.target;
   if (!(img instanceof HTMLImageElement) || !img.hasAttribute('data-city-img')) return;
-  const card = img.closest('.city-card');
-  if (card) { card.classList.add('no-photo'); img.outerHTML = SLICE; return; }
-  const banner = img.closest('.hero-banner');
-  if (banner) banner.classList.remove('is-on');
-  $('#hero-art').classList.remove('has-photo');
+  const card = img.closest('.city-card, .polaroid');
+  if (card) card.classList.add('no-photo');
   img.remove();
 }, true);
 
@@ -1211,8 +1256,6 @@ $('#photo-only').addEventListener('change', async (e) => {
 /* =========================================================================
    Démarrage
    ========================================================================= */
-$$('[data-slice="hero"]').forEach((el) => { el.innerHTML = SLICE_HERO; });
-$$('[data-slice="done"]').forEach((el) => { el.innerHTML = SLICE; });
 
 const params = new URLSearchParams(location.search);
 const startCity = params.get('ville') || store.get('mf_city', 'all') || 'all';
