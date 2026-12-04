@@ -50,6 +50,7 @@ const FRANCE = [46.6, 2.3];
 // Photos de villes (Unsplash, licence libre). Clé = nom de ville normalisé.
 const CITY_PHOTOS = {
   lyon: 'photo-1602087594298-706ccc894bfd',
+  caen: 'photo-1753435327457-e40386c4cb80',
   paris: 'photo-1547566420-c0036b49cb8d',
   bordeaux: 'photo-1536005566535-fc9a7a68f4c1',
   marseille: 'photo-1566838217578-1903568a76d9',
@@ -760,6 +761,7 @@ function renderSheet(f) {
         <div><small>Texture</small><b>${esc(f.appareil || '—')}</b></div>
         <div><small>Pâte</small><b>${esc(pateShort(f.pate) || '—')}</b></div>
       </div>
+      ${fillForm(f, 'Tu as goûté ce flan ? Complète ce qui manque :')}
       ${f.source ? `<p class="sheet-quote">${f.comment ? `${esc(f.comment)} ` : ''}<span class="sheet-source">Repéré par ${f.sourceUrl ? `<a href="${esc(f.sourceUrl)}" target="_blank" rel="noopener">${esc(f.source)}</a>` : esc(f.source)}</span></p>`
         : f.comment ? `<p class="sheet-quote">« ${esc(f.comment)} »</p>` : ''}
       <div class="sheet-actions">
@@ -783,6 +785,41 @@ async function share(f) {
 }
 
 /* Alerte mail (Netlify Forms) : n'empêche jamais l'envoi si elle échoue */
+const FILL_FIELDS = [
+  { k: 'prix', label: 'Prix', opts: () => PRIX.map((o) => ({ v: o.v, l: o.l })) },
+  { k: 'appareil', label: 'Texture', opts: () => TEXTURES.map((o) => ({ v: o.v, l: o.v })) },
+  { k: 'pate', label: 'Pâte', opts: () => PATES.map((o) => ({ v: o.v, l: o.l })) }
+];
+const missingOf = (f) => FILL_FIELDS.filter((x) => !f[x.k]);
+function fillForm(f, intro) {
+  const miss = missingOf(f);
+  if (!miss.length) return '';
+  return `<div class="fill" data-fill-for="${esc(f.id)}">
+    <p class="fill-intro">${intro}</p>
+    ${miss.map((x) => `<div class="fill-row"><span class="fill-label">${x.label}</span><div class="fill-opts">${x.opts().map((o) => `<button type="button" class="mf-chip" data-fill="${x.k}" data-v="${esc(o.v)}">${esc(o.l)}</button>`).join('')}</div></div>`).join('')}
+    <button type="button" class="mf-btn mf-btn--ink mf-btn--sm" data-fill-save disabled>Enregistrer</button>
+  </div>`;
+}
+async function saveFill(box) {
+  const id = box.dataset.fillFor;
+  const f = S.flans.find((x) => x.id === id);
+  if (!f) return;
+  const upd = {};
+  $$('[data-fill].is-on', box).forEach((b) => { if (!f[b.dataset.fill]) upd[b.dataset.fill] = b.dataset.v; });
+  if (!Object.keys(upd).length) return;
+  const btn = $('[data-fill-save]', box);
+  btn.disabled = true; btn.textContent = 'Enregistrement…';
+  try {
+    await db.collection('flans').doc(id).update(upd);
+    Object.assign(f, upd);
+    toast('Merci, la fiche est complétée');
+  } catch (e) {
+    notify('Infos à compléter', { boulangerie: f.boulangerie, ville: f.ville, details: Object.entries(upd).map(([k, v]) => `${k} : ${v}`).join('\n') + `\nFlan : ${id}` });
+    toast('Merci, on ajoute ces infos très vite');
+  }
+  box.outerHTML = '<p class="fill-done">Infos ajoutées, merci.</p>';
+}
+
 function notify(type, data) {
   const body = new URLSearchParams({ 'form-name': 'alerte', type, ...data, details: `${data.details || ''}\nÀ modérer : https://meilleurflan.fr/admin` });
   fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() }).catch(() => {});
@@ -1028,13 +1065,14 @@ function choosePlace(place) {
       <div class="add-excard">
         <div class="add-excard-head">
           <div class="add-excard-thumb">${f.photo ? `<img src="${esc(imgUrl(f.photo, 120, 120))}" alt="">` : `<span class="mf-photo-todo">${ICO_CAM}</span>`}</div>
-          <div><strong>${esc(f.nom || 'Flan pâtissier')}</strong><small>${f.approved === false ? 'En attente de validation' : `${esc(prixInfo(f.prix).l)} · ${f.likes || 0} votes`}</small></div>
+          <div><strong>${esc(f.nom || 'Flan pâtissier')}</strong><small>${f.approved === false ? 'En attente de validation' : `${f.prix ? `${esc(prixInfo(f.prix).l)} · ` : ''}${f.likes || 0} vote${(f.likes || 0) > 1 ? 's' : ''}`}</small></div>
         </div>
         ${f.approved === false ? '' : `
         <div class="add-excard-actions">
           <button type="button" class="mf-btn mf-btn--vote" data-ex-miam="${esc(f.id)}">${HEART}${liked[f.id] ? 'Déjà voté' : 'Voter'}</button>
           ${photosOn() ? `<button type="button" class="mf-btn mf-btn--ghost" data-ex-photo="${esc(f.id)}">Ma photo</button>` : ''}
-        </div>`}
+        </div>
+        ${fillForm(f, 'Il manque des infos sur ce flan. Tu le connais ? Complète la fiche :')}`}
       </div>`).join('');
     $('#ex-other').textContent = `Ajouter un autre flan de ${place.name}`;
     showStep('exists');
@@ -1161,6 +1199,16 @@ document.addEventListener('click', (e) => {
   }
   const sel = t.closest('[data-select]');
   if (sel) { selectOnMap(sel.dataset.select, true); return; }
+  const fillBtn = t.closest('[data-fill]');
+  if (fillBtn) {
+    const row = fillBtn.closest('.fill-opts');
+    $$('[data-fill]', row).forEach((b) => b.classList.toggle('is-on', b === fillBtn && !b.classList.contains('is-on')));
+    const box = fillBtn.closest('.fill');
+    $('[data-fill-save]', box).disabled = !$('[data-fill].is-on', box);
+    return;
+  }
+  const fillSave = t.closest('[data-fill-save]');
+  if (fillSave) { saveFill(fillSave.closest('.fill')); return; }
   const ph = t.closest('[data-photo]');
   if (ph) { e.stopPropagation(); askPhoto(ph.dataset.photo); return; }
   const open = t.closest('[data-open]');
