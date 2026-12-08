@@ -55,6 +55,16 @@ FAR_FAQ = [
       "Non. La crème caramel, ou flan aux œufs, ne contient que des œufs, du lait, du sucre et un caramel, et cuit au bain-marie. Le flan pâtissier contient de l'amidon et cuit sur une pâte."),
 ]
 
+PATE_FAQ = [
+    q('Faut-il cuire la pâte à blanc pour un flan pâtissier ?',
+      "Ce n'est pas obligatoire, mais c'est la solution la plus sûre si votre four chauffe peu par le bas. Précuisez le fond 15 à 20 minutes sous du papier cuisson et des billes, puis versez l'appareil."),
+    q('Sur quelle grille cuire un flan pâtissier ?',
+      "Sur la grille la plus basse du four, voire directement sur la sole, en chaleur statique. Le fond reçoit ainsi la chaleur la plus directe et cuit en même temps que l'appareil."),
+    q('Peut-on recuire un flan dont la pâte n\'est pas cuite ?',
+      "Oui, s'il est encore chaud : remettez-le 10 à 15 minutes en bas du four, la surface protégée par du papier aluminium si elle colore trop. Froid, le rattrapage est plus incertain.",
+      "Oui, s'il est encore chaud : remettez-le 10 à 15 minutes en bas du four, la surface protégée par du papier aluminium si elle colore trop. Froid, le rattrapage est plus incertain. Pour vérifier l'appareil, voyez <a href=\"/savoir-si-flan-cuit\">comment savoir si un flan est cuit</a>."),
+]
+
 SITE_FAQ = [
     q('Comment fonctionne le classement de MeilleurFlan.fr ?',
       "Le classement est participatif : chaque visiteur peut voter pour les flans qu'il a aimés. Dans chaque ville, les flans sont classés par nombre de votes. On peut aussi trier par distance ou par prix.",
@@ -105,6 +115,7 @@ GUIDES_LIST = """  <h2 id="guides">Tous les guides</h2>
     <li><a href="/conservation-flan">Combien de temps se conserve un flan ?</a></li>
     <li><a href="/flan-far-clafoutis-difference">Flan, far breton, clafoutis, crème caramel : les différences</a></li>
     <li><a href="/savoir-si-flan-cuit">Comment savoir si un flan est cuit ?</a></li>
+    <li><a href="/flan-pate-pas-cuite">Pâte du flan pas cuite en dessous : que faire ?</a></li>
     <li><a href="/difference-flan-flan-patissier">Flan ou flan pâtissier ?</a></li>
     <li><a href="/guide-flan-patissier">Reconnaître un bon flan pâtissier</a></li>
   </ul>"""
@@ -175,6 +186,15 @@ SPECS = {
         headline='Flan, far breton, clafoutis, crème caramel : quelles différences ?',
         h1='Flan, far, clafoutis : quelles différences ?',
         faq=FAR_FAQ,
+    ),
+    'flan-pate-pas-cuite': dict(
+        slug='flan-pate-pas-cuite',
+        title='Pâte du flan pas cuite en dessous : que faire ?',
+        description="Pâte molle sous le flan ? Cuisez-le sur la grille du bas, avec une pâte bien froide et une crème épaissie, ou précuisez le fond à blanc. Nos solutions.",
+        headline='Pâte du flan pas cuite en dessous : causes et solutions',
+        h1='Pâte du flan pas cuite en dessous : que faire ?',
+        published='2026-12-08',
+        faq=PATE_FAQ,
     ),
     'faq': dict(
         slug='faq',
