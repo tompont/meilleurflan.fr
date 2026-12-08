@@ -118,6 +118,7 @@ GUIDES_LIST = """  <h2 id="guides">Tous les guides</h2>
     <li><a href="/flan-pate-pas-cuite">Pâte du flan pas cuite en dessous : que faire ?</a></li>
     <li><a href="/difference-flan-flan-patissier">Flan ou flan pâtissier ?</a></li>
     <li><a href="/guide-flan-patissier">Reconnaître un bon flan pâtissier</a></li>
+    <li><a href="/stickers">Stickers flan : In Flan We Trust et flan à paillettes</a></li>
   </ul>"""
 
 RECIPE_LD = {
