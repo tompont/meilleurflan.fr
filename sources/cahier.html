@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:PM;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:CV;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1000px;height:1500px;position:relative;overflow:hidden;background:#3A3530}
+.page{position:absolute;left:46px;top:40px;width:910px;height:1420px;background-color:#FFFEF9;
+ background-image:linear-gradient(90deg,transparent 118px,#E9A0A0 118px,#E9A0A0 121px,transparent 121px),repeating-linear-gradient(transparent 0 69px,#BFD3E6 69px 71px);
+ background-position:0 0,0 18px;transform:rotate(1.2deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+ clip-path:polygon(0 1.2%,4% 0.4%,9% 1.1%,15% 0.2%,22% 0.9%,30% 0.1%,38% 1%,46% 0.3%,55% 1.1%,63% 0.2%,71% 0.8%,79% 0.1%,87% 1%,94% 0.3%,100% 0.9%,100% 100%,0 100%)}
+.holes{position:absolute;left:44px;top:0;bottom:0;width:30px;background:radial-gradient(circle,#3A3530 13px,transparent 14px) 0 40px/30px 150px repeat-y}
+.title{position:absolute;left:160px;top:96px;width:700px;font-family:PM;font-size:82px;line-height:1.02;color:#1F1E1C;transform:rotate(-1.5deg)}
+.title s{text-decoration:none;position:relative}
+.title s::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-4px;height:12px;background:#E2456B;border-radius:8px;transform:rotate(-2deg);opacity:.85}
+.photo{position:absolute;left:440px;top:330px;width:470px;height:380px;overflow:hidden;border:12px solid #fff;transform:rotate(5deg);box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:60% 55%}
+.tape{position:absolute;width:140px;height:44px;background:rgba(255,255,255,.6);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.ta{left:400px;top:330px;transform:rotate(-30deg)}
+.tb{left:840px;top:690px;transform:rotate(-25deg)}
+.ouch{white-space:nowrap;position:absolute;left:420px;top:745px;font-family:CV;font-weight:700;font-size:46px;color:#E2456B;transform:rotate(-4deg)}
+ul{position:absolute;left:170px;top:452px;width:300px;list-style:none;font-family:CV;font-weight:700;font-size:50px;line-height:71px;color:#1F3A68}
+ul.b{top:950px;width:720px}
+li{position:relative;padding-left:62px}
+li::before{content:"";position:absolute;left:0;top:16px;width:38px;height:38px;border:4px solid #1F3A68;border-radius:5px 9px 4px 8px;transform:rotate(-4deg)}
+.intro{position:absolute;left:170px;top:452px;width:280px;font-family:CV;font-weight:700;font-size:48px;line-height:71px;color:#1F3A68}
+svg{position:absolute;inset:0;width:1000px;height:1500px}
+svg path{fill:none;stroke:#2F7A3E;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.foot{position:absolute;left:170px;top:1290px;font-family:CV;font-weight:700;font-size:48px;color:#1F1E1C;transform:rotate(-1deg)}
+.foot u{text-decoration:none;background:linear-gradient(transparent 60%,#F5C451 60%,#F5C451 92%,transparent 92%)}
+</style></head><body>
+<div class="page"><div class="holes"></div></div>
+<div class="title">pâte pas cuite <s>en&nbsp;dessous</s>&nbsp;?</div>
+<div class="photo"><img src="flan.jpg" alt=""></div>
+<div class="tape ta"></div><div class="tape tb"></div>
+<div class="ouch">↑ la pâte : dorée, pas blanche !</div>
+<div class="intro">ma check-list<br>anti fond&nbsp;mou&nbsp;:</div>
+<ul class="b">
+<li>cuire sur la grille du bas</li>
+<li>pâte bien froide, pas trop fine</li>
+<li>crème bien épaissie sur le feu</li>
+<li>four timide ? fond précuit à blanc</li>
+</ul>
+<svg viewBox="0 0 1000 1500">
+<path d="M222 972 l 14 16 l 30 -40"/>
+<path d="M222 1043 l 14 16 l 30 -40"/>
+<path d="M222 1114 l 14 16 l 30 -40"/>
+<path d="M222 1185 l 14 16 l 30 -40"/>
+</svg>
+<div class="foot">tout le détail sur <u>meilleurflan.fr</u></div>
+</body></html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:PM;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:CV;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1000px;height:1500px;position:relative;overflow:hidden;
+ background-color:#FBFAF6;
+ background-image:linear-gradient(#DCE3EC 1.5px,transparent 1.5px),linear-gradient(90deg,#DCE3EC 1.5px,transparent 1.5px);
+ background-size:50px 50px;background-position:-10px 12px}
+.title{position:absolute;left:70px;top:70px;width:860px;font-family:PM;font-size:96px;line-height:1.02;color:#1F1E1C;transform:rotate(-2deg)}
+.hl{position:relative;display:inline-block;z-index:0}
+.hl::before{content:"";position:absolute;left:-14px;right:-18px;top:46%;height:52%;background:#F5C451;opacity:.85;z-index:-1;transform:rotate(-1.5deg) skewX(-8deg);border-radius:6px 14px 8px 18px}
+.polaroid{position:absolute;left:120px;top:380px;width:760px;background:#fff;padding:22px 22px 64px;transform:rotate(-3deg);box-shadow:0 2px 3px rgba(0,0,0,.12),0 22px 40px -18px rgba(0,0,0,.4)}
+.polaroid img{display:block;width:716px;height:560px;object-fit:cover;object-position:45% 50%}
+.polaroid .cap{position:absolute;left:30px;bottom:22px;font-family:CV;font-weight:700;font-size:44px;color:#5a544a}
+.tape{position:absolute;width:190px;height:54px;background:rgba(245,196,81,.55);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.t1{left:390px;top:352px;transform:rotate(4deg)}
+.t2{left:770px;top:960px;transform:rotate(-38deg);width:150px}
+.note{position:absolute;font-family:CV;font-weight:700;color:#C2410C;line-height:.95}
+.n1{right:38px;top:300px;font-size:52px;width:300px;transform:rotate(4deg);text-align:right}
+.n2{left:44px;top:1125px;font-size:54px;width:440px;transform:rotate(-3deg)}
+.n3{right:40px;top:1140px;font-size:54px;width:380px;transform:rotate(3deg);text-align:right}
+.foot{position:absolute;left:0;right:0;bottom:120px;text-align:center;font-family:CV;font-weight:700;font-size:50px;color:#1F1E1C;transform:rotate(-1deg)}
+.foot u{text-decoration:none;background:linear-gradient(transparent 62%,#F5C451 62%,#F5C451 92%,transparent 92%)}
+svg{position:absolute;inset:0;width:1000px;height:1500px;pointer-events:none}
+svg path{fill:none;stroke:#C2410C;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<div class="title">mon flan est-il <span class="hl">cuit&nbsp;?</span></div>
+<div class="polaroid"><img src="flan.jpg" alt=""></div>
+<div class="tape t1"></div>
+<div class="note n1">surface dorée, tachée de brun</div>
+<div class="note n2">le centre tremble encore un peu</div>
+<div class="note n3">pâte dorée et sèche, même dessous</div>
+<svg viewBox="0 0 1000 1500">
+  <!-- vers la surface caramélisée -->
+  <path d="M770 440 C 720 470, 650 500, 580 545"/><path d="M580 545 l 30 -4 M580 545 l 12 -27"/>
+  <!-- cercle autour de la pointe (centre du flan) -->
+  <path d="M235 690 C 240 640, 360 625, 395 670 C 430 715, 360 770, 290 760 C 230 752, 215 720, 250 680"/>
+  <!-- vers la pointe -->
+  <path d="M200 1110 C 190 1000, 230 860, 270 785"/><path d="M270 785 l -25 20 M270 785 l 3 32"/>
+  <!-- vers la pâte -->
+  <path d="M790 1120 C 790 1000, 720 900, 640 820"/><path d="M640 820 l 8 31 M640 820 l 31 6"/>
+</svg>
+<div class="foot">+ 2 autres signes sur <u>meilleurflan.fr</u></div>
+</body></html>
