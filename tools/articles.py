@@ -147,7 +147,7 @@ def page(slug, title, description, og_title, og_desc, ld, h1, meta_line, body, c
 
 <footer class="ft">
   <div class="mf-wrap">
-    <p class="ft-trust"><button type="button" class="ft-sticker" aria-label="In Flan We Trust, changer les couleurs">In Flan We Trust</button></p>
+    <p class="ft-trust"><button type="button" class="ft-sticker" aria-label="In Flan We Trust, changer les couleurs">In Flan We Trust</button><a href="/stickers" class="ft-sticker-link">Le vrai sticker arrive →</a></p>
     <div class="ft-links">
       <span>meilleurflan.fr, le classement participatif des flans pâtissiers</span>
       <span><a href="/">Classement</a><a href="/faq">FAQ</a><a href="/recette-flan-patissier">Recette</a></span>
@@ -239,7 +239,7 @@ def build_legacy(slug):
 
 
 def sitemap():
-    urls = [('', 'daily', '1.0')] + [(p['slug'], 'monthly', '0.8') for p in PAGES]
+    urls = [('', 'daily', '1.0')] + [(p['slug'], 'monthly', '0.8') for p in PAGES] + [('stickers', 'monthly', '0.5')]
     rows = '\n'.join(f"""  <url>
     <loc>{SITE}/{u}</loc>
     <lastmod>{TODAY}</lastmod>
