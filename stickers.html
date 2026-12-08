@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P65HT52M');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stickers flan : In Flan We Trust et part de flan à paillettes</title>
+<meta name="description" content="Deux stickers pour les fans de flan pâtissier : In Flan We Trust et une part de flan sur fond à paillettes. Dis-nous lequel tu veux, on lance l'impression.">
+<link rel="canonical" href="https://meilleurflan.fr/stickers">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FAF7F2">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meilleurflan.fr/stickers">
+<meta property="og:title" content="Les stickers meilleurflan.fr">
+<meta property="og:description" content="In Flan We Trust et la part de flan à paillettes. Dis-nous lequel tu veux.">
+<meta property="og:site_name" content="MeilleurFlan.fr">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://meilleurflan.fr/assets/stickers/og-stickers.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mf.css">
+<link rel="stylesheet" href="/assets/article.css">
+<style>
+.stk { max-width: 980px; }
+.stk-intro { margin: 16px 0 0; max-width: 620px; font-size: 19px; line-height: 1.55; color: var(--mf-ink-soft); }
+.stk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 40px 0 0; }
+.stk-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 32px 24px 24px; background: var(--mf-white); border: 2px solid var(--mf-line); border-radius: var(--mf-r-xl); cursor: pointer; text-align: center; font: inherit; color: inherit; transition: border-color .2s ease, transform .3s cubic-bezier(.2, .8, .3, 1.5), box-shadow .2s ease; -webkit-tap-highlight-color: transparent; }
+.stk-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .35); }
+.stk-card:focus-visible { outline: 3px solid var(--mf-caramel); outline-offset: 3px; }
+.stk-card[aria-pressed="true"] { border-color: var(--mf-ink); }
+.stk-art { display: grid; place-items: center; height: 260px; width: 100%; }
+.stk-art img { max-width: 100%; max-height: 240px; width: auto; height: auto; object-fit: contain; transition: transform .45s cubic-bezier(.2, .8, .3, 1.5); }
+.stk-card:hover .stk-art img { transform: rotate(-3deg) scale(1.04); }
+.stk-card.is-pop .stk-art img { animation: stk-pop .5s cubic-bezier(.2, .8, .3, 1.5); }
+@keyframes stk-pop { 0% { transform: scale(1); } 40% { transform: scale(1.1) rotate(4deg); } 100% { transform: scale(1.04) rotate(-3deg); } }
+.stk-name { margin: 0; font-family: var(--mf-display); font-size: 26px; line-height: 1.15; }
+.stk-desc { margin: -8px 0 0; font-size: 15px; color: var(--mf-muted); }
+.stk-pick { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: var(--mf-pill); background: var(--mf-vanilla); font-weight: 700; font-size: 15px; transition: background .2s ease, color .2s ease; }
+.stk-pick svg { width: 16px; height: 16px; opacity: 0; transform: scale(.4); transition: opacity .2s ease, transform .3s cubic-bezier(.2, .8, .3, 1.5); }
+.stk-card[aria-pressed="true"] .stk-pick { background: var(--mf-ink); color: var(--mf-cream); }
+.stk-card[aria-pressed="true"] .stk-pick svg { opacity: 1; transform: scale(1); }
+.stk-form { margin: 28px 0 0; padding: 28px; background: var(--mf-vanilla); border-radius: var(--mf-r-xl); }
+.stk-form h2 { margin: 0 0 6px !important; font-size: 26px !important; }
+.stk-form p { margin: 0; color: var(--mf-ink-soft); }
+.stk-row { display: flex; gap: 10px; margin: 18px 0 0; }
+.stk-row input[type="email"] { flex: 1; min-width: 0; padding: 14px 16px; border: 2px solid var(--mf-line-strong); border-radius: var(--mf-r-btn); background: var(--mf-white); font: inherit; font-size: 16px; color: var(--mf-ink); }
+.stk-row input[type="email"]:focus { outline: none; border-color: var(--mf-ink); }
+.stk-row button { flex: none; }
+.stk-note { margin: 12px 0 0 !important; font-size: 13px; color: var(--mf-muted) !important; }
+.stk-msg { margin: 12px 0 0 !important; font-weight: 700; min-height: 1.4em; }
+.stk-msg.is-err { color: var(--mf-berry-ink); }
+.stk-done { display: none; text-align: center; padding: 12px 0; }
+.stk-form.is-done form { display: none; }
+.stk-form.is-done .stk-done { display: block; animation: stk-in .5s cubic-bezier(.2, .8, .3, 1.5); }
+.stk-done strong { display: block; font-family: var(--mf-display); font-weight: 400; font-size: 30px; margin-bottom: 6px; }
+@keyframes stk-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.hp { position: absolute; left: -9999px; }
+@media (max-width: 640px) {
+  .stk-grid { grid-template-columns: 1fr; }
+  .stk-art { height: 200px; }
+  .stk-art img { max-height: 190px; }
+  .stk-row { flex-direction: column; }
+  .stk-form { padding: 22px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .stk-card, .stk-art img { transition: none; animation: none !important; } }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P65HT52M"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="hd-bar">
+<header class="mf-wrap hd">
+  <a href="/" class="logo" aria-label="meilleurflan.fr, accueil"><img class="logo-mark" src="/assets/flan-carre.jpg" alt="" width="36" height="36"><span>meilleurflan<span class="logo-tld">.fr</span></span></a>
+  <nav class="hd-nav" aria-label="Navigation principale">
+    <a href="/faq" class="hd-link">FAQ</a>
+    <a href="/" class="mf-btn mf-btn--ink">Voir le classement</a>
+  </nav>
+</header>
+</div>
+
+<main class="art stk">
+  <ol class="crumbs">
+    <li><a href="/">Accueil</a></li>
+    <li>Stickers</li>
+  </ol>
+  <h1>Les stickers meilleurflan.fr</h1>
+  <p class="stk-intro">Deux stickers en vinyle pour les fans de flan pâtissier. Ils ne sont pas encore imprimés : on lance la fabrication s'il y a assez de monde. Choisis ton préféré et laisse ton e-mail, on te prévient dès qu'ils sont prêts.</p>
+
+  <div class="stk-grid">
+    <button type="button" class="stk-card" aria-pressed="false" data-sticker="in-flan-we-trust">
+      <span class="stk-art"><img src="/assets/stickers/in-flan-we-trust.webp" alt="Sticker jaune In Flan We Trust" width="900" height="307" loading="eager"></span>
+      <span class="stk-name">In Flan We Trust</span>
+      <span class="stk-desc">La devise du site, en jaune caramel.</span>
+      <span class="stk-pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Je le veux</span></span>
+    </button>
+    <button type="button" class="stk-card" aria-pressed="false" data-sticker="flan-paillettes">
+      <span class="stk-art"><img src="/assets/stickers/flan-paillettes.webp" alt="Sticker rond à paillettes avec une part de flan" width="800" height="836" loading="eager"></span>
+      <span class="stk-name">La part à paillettes</span>
+      <span class="stk-desc">Une part de flan sur fond holographique.</span>
+      <span class="stk-pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Je le veux</span></span>
+    </button>
+  </div>
+
+  <section class="stk-form" id="stk-form" aria-live="polite">
+    <form name="stickers" method="POST" action="/stickers?merci=1" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="stickers">
+      <input type="hidden" name="stickers" value="">
+      <p class="hp"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <h2>Préviens-moi à la sortie</h2>
+      <p>Prix prévu : 4 € le sticker. Aucun paiement maintenant.</p>
+      <div class="stk-row">
+        <label class="hp" for="stk-email">Adresse e-mail</label>
+        <input id="stk-email" type="email" name="email" required autocomplete="email" placeholder="ton@email.fr">
+        <button type="submit" class="mf-btn mf-btn--ink">Je veux être prévenu</button>
+      </div>
+      <p class="stk-msg" role="status"></p>
+      <p class="stk-note">Ton e-mail sert uniquement à te prévenir de la sortie des stickers. Pas de newsletter, pas de revente.</p>
+    </form>
+    <div class="stk-done">
+      <strong>C'est noté, merci&nbsp;!</strong>
+      <p>On t'écrit dès que les stickers sont imprimés.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="mf-wrap">
+    <p class="ft-trust"><button type="button" class="ft-sticker" aria-label="In Flan We Trust, changer les couleurs">In Flan We Trust</button></p>
+    <div class="ft-links">
+      <span>meilleurflan.fr, le classement participatif des flans pâtissiers</span>
+      <span><a href="/">Classement</a><a href="/faq">FAQ</a><a href="/recette-flan-patissier">Recette</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/trust.js" defer></script>
+<script>
+(() => {
+  const box = document.getElementById('stk-form');
+  const form = box.querySelector('form');
+  const field = form.querySelector('[name="stickers"]');
+  const msg = form.querySelector('.stk-msg');
+  const cards = [...document.querySelectorAll('.stk-card')];
+  const dl = (event, data) => { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event }, data)); };
+  const picked = () => cards.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.dataset.sticker);
+  if (new URLSearchParams(location.search).has('merci')) box.classList.add('is-done');
+  cards.forEach(c => c.addEventListener('click', () => {
+    const on = c.getAttribute('aria-pressed') !== 'true';
+    c.setAttribute('aria-pressed', String(on));
+    c.classList.remove('is-pop'); void c.offsetWidth; if (on) c.classList.add('is-pop');
+    msg.textContent = ''; msg.classList.remove('is-err');
+    if (on) dl('sticker_pick', { sticker: c.dataset.sticker });
+  }));
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const list = picked();
+    if (!list.length) { msg.textContent = 'Choisis au moins un sticker juste au-dessus.'; msg.classList.add('is-err'); cards[0].focus(); return; }
+    field.value = list.join(', ');
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    try {
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
+      if (!res.ok) throw new Error(res.status);
+      dl('sticker_signup', { stickers: field.value });
+      box.classList.add('is-done');
+    } catch (err) {
+      msg.textContent = 'Oups, ça n\'a pas marché. Réessaie dans un instant.'; msg.classList.add('is-err');
+    } finally { btn.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>
