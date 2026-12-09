@@ -19,6 +19,12 @@ service cloud.firestore {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
     }
 
+    // Un visiteur peut remplir un champ vide (prix, texture, pâte), jamais en modifier un déjà rempli.
+    function fillsEmpty(field, allowed) {
+      return request.resource.data.get(field, '') == resource.data.get(field, '')
+        || (resource.data.get(field, '') == '' && request.resource.data[field] in allowed);
+    }
+
     function stepOf(field) {
       return request.resource.data[field] - resource.data[field];
     }
@@ -45,11 +51,15 @@ service cloud.firestore {
         && request.resource.data.get('beenCount', 0) == 0
       );
 
-      // Un visiteur peut seulement : ajouter ou retirer un miam, signaler, dire « j'y suis allé ».
+      // Un visiteur peut seulement : ajouter ou retirer un vote, signaler, dire « j'y suis allé », compléter un champ vide.
       allow update: if isAdmin()
         || (onlyChanges(['likes']) && (stepOf('likes') == 1 || stepOf('likes') == -1) && request.resource.data.likes >= 0)
         || (onlyChanges(['reported']) && request.resource.data.reported == true)
-        || (onlyChanges(['beenCount']) && stepOf('beenCount') == 1);
+        || (onlyChanges(['beenCount']) && stepOf('beenCount') == 1)
+        || (onlyChanges(['prix', 'appareil', 'pate'])
+            && fillsEmpty('prix', ['Moins de 3€', '3,50€', '4€', '4,50€', '5€', 'Plus de 5€'])
+            && fillsEmpty('appareil', ['Crémeux', 'Classique', 'Compact', 'Coulant'])
+            && fillsEmpty('pate', ['Feuilletée et croustillante', 'Brisée et beurrée']));
 
       allow delete: if isAdmin();
     }
