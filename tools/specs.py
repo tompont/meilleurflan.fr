@@ -17,6 +17,15 @@ LYON_FAQ = [
       "Le prix varie selon les adresses : une part de flan de boulangerie coûte généralement quelques euros, et un flan de chef un peu plus. Les prix renseignés par la communauté sont visibles dans le classement de MeilleurFlan.fr."),
 ]
 
+MARSEILLE_FAQ = [
+    q('Où manger le meilleur flan de Marseille ?',
+      "Le premier concours du meilleur flan de Marseille, en octobre 2025, a classé Paéma (31 avenue Pasteur, 7e) premier, devant Graine de Vanille (94 boulevard Vauban, 6e) et Les Bonnes Graines (5 avenue de Hambourg, 8e). Gault&Millau recommande aussi Bricoleurs de Douceurs et Au Contraire."),
+    q('Existe-t-il un concours du meilleur flan à Marseille ?',
+      "Oui. La première édition s'est tenue le 11 octobre 2025 au Café du Fort, au fort Saint-Jean (Mucem), à l'initiative de Marseille en Bouche. Le jury comptait le chef Ludovic Turac et Benjamin Martinetto, de la Flanterie à Lyon."),
+    q('Où goûter des flans de plusieurs parfums à Marseille ?',
+      "Le Comptoir du Flan, enseigne montpelliéraine, propose une trentaine de parfums sur un stand éphémère aux Terrasses du Port (2e), ouvert le 31 octobre 2026 et prévu jusqu'en janvier 2027."),
+]
+
 PARIS_FAQ = [
     q('Où manger le meilleur flan de Paris ?',
       "Les guides citent souvent Utopie (11e), Kopain (10e), Mille & Un (6e) et La Goutte d'Or (18e). Le concours 2025 des boulangers du Grand Paris a, lui, récompensé À Deux Mains à Suresnes, puis Bakery 8 Bopain comme première adresse parisienne."),
@@ -111,6 +120,7 @@ GUIDES_LIST = """  <h2 id="guides">Tous les guides</h2>
   <ul>
     <li><a href="/meilleur-flan-lyon">Les meilleurs flans de Lyon</a></li>
     <li><a href="/meilleur-flan-paris">Les meilleurs flans de Paris</a></li>
+    <li><a href="/meilleur-flan-marseille">Les meilleurs flans de Marseille</a></li>
     <li><a href="/recette-flan-patissier">Recette du flan pâtissier</a></li>
     <li><a href="/conservation-flan">Combien de temps se conserve un flan ?</a></li>
     <li><a href="/flan-far-clafoutis-difference">Flan, far breton, clafoutis, crème caramel : les différences</a></li>
@@ -149,7 +159,7 @@ RECIPE_LD = {
 SPECS = {
     'meilleur-flan-lyon': dict(
         slug='meilleur-flan-lyon',
-        title='Meilleur flan de Lyon : les adresses à connaître (2026) — MeilleurFlan.fr',
+        title='Meilleur flan de Lyon : les adresses à connaître (2026)',
         description="Bouillet à la Croix-Rousse, Alma rue Bugeaud, le Flanboyant… Les meilleures adresses de flan pâtissier à Lyon, repérées par les guides et la presse.",
         headline='Où manger le meilleur flan pâtissier à Lyon ?',
         h1='Où manger le meilleur flan à Lyon ?',
@@ -157,15 +167,24 @@ SPECS = {
     ),
     'meilleur-flan-paris': dict(
         slug='meilleur-flan-paris',
-        title='Meilleur flan de Paris : adresses et palmarès (2026) — MeilleurFlan.fr',
+        title='Meilleur flan de Paris : adresses et palmarès (2026)',
         description="Utopie, Kopain, Mille & Un et le palmarès des boulangers du Grand Paris : où manger le meilleur flan parisien.",
         headline='Où manger le meilleur flan à Paris ?',
         h1='Où manger le meilleur flan à Paris ?',
         faq=PARIS_FAQ,
     ),
+    'meilleur-flan-marseille': dict(
+        slug='meilleur-flan-marseille',
+        title='Meilleur flan de Marseille : les adresses (2026)',
+        description="Paéma (7e) a gagné le concours du meilleur flan de Marseille, devant Graine de Vanille et Les Bonnes Graines. Adresses, palmarès et bons plans.",
+        headline='Où manger le meilleur flan à Marseille ?',
+        h1='Où manger le meilleur flan à Marseille ?',
+        published='2026-12-15',
+        faq=MARSEILLE_FAQ,
+    ),
     'recette-flan-patissier': dict(
         slug='recette-flan-patissier',
-        title='Recette du flan pâtissier : la méthode pas à pas — MeilleurFlan.fr',
+        title='Recette du flan pâtissier : la méthode pas à pas',
         description="La recette du flan pâtissier maison : ingrédients, crème épaissie sur le feu, cuisson, repos et les erreurs à éviter pour un flan crémeux.",
         headline='Recette du flan pâtissier : la méthode pas à pas',
         h1='La recette du flan pâtissier',
@@ -174,7 +193,7 @@ SPECS = {
     ),
     'conservation-flan': dict(
         slug='conservation-flan',
-        title='Combien de temps se conserve un flan pâtissier ? — MeilleurFlan.fr',
+        title='Combien de temps se conserve un flan pâtissier ?',
         description="Au réfrigérateur, hors du frigo ou au congélateur : combien de temps garder un flan pâtissier et comment le conserver sans abîmer sa texture.",
         headline='Combien de temps se conserve un flan pâtissier ?',
         h1='Combien de temps se conserve un flan ?',
@@ -182,7 +201,7 @@ SPECS = {
     ),
     'flan-far-clafoutis-difference': dict(
         slug='flan-far-clafoutis-difference',
-        title='Flan, far breton, clafoutis, crème caramel : les différences — MeilleurFlan.fr',
+        title='Flan, far, clafoutis, crème caramel : les différences',
         description="Pâte, farine, amidon, cuisson : ce qui distingue vraiment le flan pâtissier, le far breton, le clafoutis et la crème caramel.",
         headline='Flan, far breton, clafoutis, crème caramel : quelles différences ?',
         h1='Flan, far, clafoutis : quelles différences ?',

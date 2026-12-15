@@ -29,6 +29,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 PAGES = [
     dict(slug='meilleur-flan-lyon', short='Les meilleurs flans de Lyon', teaser='Croix-Rousse, Brotteaux, Presqu\'île : les adresses repérées.', kind='Adresses'),
     dict(slug='meilleur-flan-paris', short='Les meilleurs flans de Paris', teaser='Concours, chefs et boulangeries de quartier.', kind='Adresses'),
+    dict(slug='meilleur-flan-marseille', short='Les meilleurs flans de Marseille', teaser='Le palmarès du concours et les adresses des guides.', kind='Adresses', rel=['meilleur-flan-lyon', 'guide-flan-patissier', 'savoir-si-flan-cuit']),
     dict(slug='recette-flan-patissier', short='Recette du flan pâtissier', teaser='La méthode pas à pas, et les erreurs à éviter.', kind='Recette'),
     dict(slug='conservation-flan', short='Combien de temps se conserve un flan ?', teaser='Frigo, congélation, transport : les bons réflexes.', kind='Guide'),
     dict(slug='flan-far-clafoutis-difference', short='Flan, far, clafoutis : les différences', teaser='Quatre desserts cousins, quatre façons de faire.', kind='Guide'),
