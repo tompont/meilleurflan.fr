@@ -144,6 +144,11 @@ def page(slug, title, description, og_title, og_desc, ld, h1, meta_line, body, c
 {body.strip()}
 
 {cta_html}{related(slug)}
+  <a href="/stickers" class="stk-promo">
+    <img src="/assets/stickers/sticker-flan-in-flan-we-trust.webp" alt="Sticker In Flan We Trust" width="900" height="307" loading="lazy">
+    <span class="stk-promo-txt"><strong>Le sticker flan, bientôt imprimé</strong><span>In Flan We Trust et la part à paillettes. On lance l'impression s'il y a assez de monde : laisse ton e&#8209;mail pour être prévenu.</span></span>
+    <span class="stk-promo-go" aria-hidden="true">Je le veux →</span>
+  </a>
 </main>
 
 <footer class="ft">
@@ -231,6 +236,7 @@ def build_legacy(slug):
     main = re.sub(r'\s*<p class="art-meta">.*?</p>', '', main, count=1, flags=re.S)
     main = re.sub(r'\s*<div class="cta-block">.*?</div>', '', main, flags=re.S)
     main = re.sub(r'\s*<nav class="related".*?</nav>', '', main, flags=re.S)
+    main = re.sub(r'\s*<a href="/stickers" class="stk-promo">.*?</a>', '', main, flags=re.S)
     main = re.sub(r'\s*<div class="criteria-icon">.*?</div>', '', main, flags=re.S)
     main = EMOJI.sub('', main)
     main = re.sub(r'\s*style="[^"]*"', '', main)
