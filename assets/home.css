@@ -305,3 +305,13 @@ html { scroll-padding-top: calc(var(--hd-h) + 64px); }
 .hero-title .rot > span.hero-city.is-next { transform: rotate(-2.5deg) translateY(40%); }
 .hero-title .rot > span.hero-city.is-prev { transform: rotate(-2.5deg) translateY(-40%); }
 .hero-title .rot { padding: .08em .06em; }
+
+/* Compléter une fiche */
+.fill { margin: 4px 0 16px; padding: 14px 16px; border: 1px dashed var(--mf-line-strong); border-radius: var(--mf-r-md); background: var(--mf-white); }
+.fill-intro { margin: 0 0 10px; font-size: 14px; font-weight: 600; }
+.fill-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.fill-label { flex: none; width: 58px; font-size: 13px; color: var(--mf-muted); }
+.fill-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.fill-opts .mf-chip { min-height: 34px; padding: 0 11px; font-size: 13px; }
+.fill .mf-btn { margin-top: 2px; }
+.fill-done { margin: 4px 0 16px; font-size: 14px; font-weight: 600; color: var(--mf-success); }
