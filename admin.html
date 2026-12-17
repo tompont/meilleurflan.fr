@@ -103,7 +103,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);fon
     <div class="app-logo">Meilleur<em>Flan</em>.fr <span>Admin</span></div>
     <div style="display:flex;gap:8px">
       <button class="logout-btn" onclick="exportCsv()">Exporter (CSV)</button>
-      <button class="logout-btn" id="seed-btn" onclick="seedSelection()">Repartir avec la sélection</button>
+      <button class="logout-btn" id="seed2-btn" onclick="seedMore()">Ajouter 18 adresses sourcées</button>
       <button class="logout-btn" onclick="logout()">Déconnexion</button>
     </div>
   </div>
@@ -248,6 +248,45 @@ async function geocode(q){
   }catch(e){}
   return null;
 }
+
+const SELECTION_2=[
+  {boulangerie:'Pâtisserie Zoï',ville:'Lyon',quartier:'Lyon 1er',adresse:'46 montée de la Grande-Côte, 69001 Lyon',comment:'Un flan crémeux parfumé à la fève tonka, sur les pentes de la Croix-Rousse.',source:'Le Bonbon Lyon',sourceUrl:'https://www.lebonbon.fr/lyon/les-tops-food-et-drink/meilleurs-flans-lyon-patisserie/',appareil:'Crémeux'},
+  {boulangerie:'Boulangerie Miette',ville:'Lyon',quartier:'Lyon 6e',adresse:'2 rue de Sèze, 69006 Lyon',comment:'Un flan léger et onctueux, pour ceux qui préfèrent un appareil souple.',source:'Le Bonbon Lyon',sourceUrl:'https://www.lebonbon.fr/lyon/les-tops-food-et-drink/meilleurs-flans-lyon-patisserie/',appareil:'Crémeux'},
+  {boulangerie:'Les Frères Barioz',ville:'Lyon',quartier:'Lyon 6e',adresse:'64 rue Duguesclin, 69006 Lyon',comment:'Une part généreuse et très crémeuse, dans une boulangerie de quartier.',source:'Le Bonbon Lyon',sourceUrl:'https://www.lebonbon.fr/lyon/les-tops-food-et-drink/meilleurs-flans-lyon-patisserie/',appareil:'Crémeux'},
+  {boulangerie:'Mille & Un',ville:'Paris',quartier:'Paris 6e',adresse:'32 rue Saint-Placide, 75006 Paris',comment:'Crème, lait entier, œufs et vanille Bourbon sur une pâte feuilletée caramélisée.',source:'Gault&Millau',sourceUrl:'https://fr.gaultmillau.com/fr/news/en-faire-tout-un-flan',appareil:'Crémeux'},
+  {boulangerie:"La Goutte d'Or",ville:'Paris',quartier:'Paris 18e',adresse:'183 rue Marcadet, 75018 Paris',comment:'Un flan lacté et fondant sur pâte feuilletée caramélisée, servi à température ambiante.',source:'Gault&Millau',sourceUrl:'https://fr.gaultmillau.com/fr/news/en-faire-tout-un-flan',appareil:''},
+  {boulangerie:'À Deux Mains',ville:'Suresnes',quartier:'',adresse:'8 place du Général-Leclerc, 92150 Suresnes',comment:'1er du concours 2025 du Syndicat des boulangers du Grand Paris.',source:'Concours des boulangers du Grand Paris',sourceUrl:'https://www.lebonbon.fr/paris/actu/meilleurs-flans-paris-2025/',appareil:''},
+  {boulangerie:'Fred Boulangerie',ville:'Vincennes',quartier:'',adresse:'8 avenue du Château, 94300 Vincennes',comment:'2e du concours 2025 du Syndicat des boulangers du Grand Paris.',source:'Concours des boulangers du Grand Paris',sourceUrl:'https://www.lebonbon.fr/paris/actu/meilleurs-flans-paris-2025/',appareil:''},
+  {boulangerie:"L'Atelier des Gourmands",ville:'Noisy-le-Grand',quartier:'',adresse:'201 rue Pierre-Brossolette, 93160 Noisy-le-Grand',comment:'3e du concours 2025 du Syndicat des boulangers du Grand Paris.',source:'Concours des boulangers du Grand Paris',sourceUrl:'https://www.lebonbon.fr/paris/actu/meilleurs-flans-paris-2025/',appareil:''},
+  {boulangerie:'Chez Madeleine',ville:'Asnières-sur-Seine',quartier:'',adresse:"12 avenue d'Argenteuil, 92600 Asnières-sur-Seine",comment:'4e du concours 2025 du Syndicat des boulangers du Grand Paris.',source:'Concours des boulangers du Grand Paris',sourceUrl:'https://www.lebonbon.fr/paris/actu/meilleurs-flans-paris-2025/',appareil:''},
+  {boulangerie:'Bakery 8 Bopain',ville:'Paris',quartier:'Paris 11e',adresse:'8 rue de Charonne, 75011 Paris',comment:'5e du concours 2025, première adresse parisienne du palmarès.',source:'Concours des boulangers du Grand Paris',sourceUrl:'https://www.lebonbon.fr/paris/actu/meilleurs-flans-paris-2025/',appareil:''},
+  {boulangerie:'Maison Bergeron',ville:'Paris',quartier:'Paris 7e',adresse:'39 avenue Rapp, 75007 Paris',comment:'6e du concours 2025 du Syndicat des boulangers du Grand Paris.',source:'Concours des boulangers du Grand Paris',sourceUrl:'https://www.lebonbon.fr/paris/actu/meilleurs-flans-paris-2025/',appareil:''},
+  {boulangerie:'Boulangerie Chez Isaac',ville:'Paris',quartier:'Paris 18e',adresse:'6 rue des Abbesses, 75018 Paris',comment:'7e du concours 2025 du Syndicat des boulangers du Grand Paris.',source:'Concours des boulangers du Grand Paris',sourceUrl:'https://www.lebonbon.fr/paris/actu/meilleurs-flans-paris-2025/',appareil:''},
+  {boulangerie:'Maison Thevenin',ville:'Paris',quartier:'Paris 6e',adresse:'6 rue de Buci, 75006 Paris',comment:'8e du concours 2025 du Syndicat des boulangers du Grand Paris.',source:'Concours des boulangers du Grand Paris',sourceUrl:'https://www.lebonbon.fr/paris/actu/meilleurs-flans-paris-2025/',appareil:''},
+  {boulangerie:'Le Moulin de la Croix Nivert',ville:'Paris',quartier:'Paris 15e',adresse:'39 rue de la Croix-Nivert, 75015 Paris',comment:'9e du concours 2025 du Syndicat des boulangers du Grand Paris.',source:'Concours des boulangers du Grand Paris',sourceUrl:'https://www.lebonbon.fr/paris/actu/meilleurs-flans-paris-2025/',appareil:''},
+  {boulangerie:'Au Paradis du Gourmand',ville:'Paris',quartier:'Paris 14e',adresse:'156 rue Raymond-Losserand, 75014 Paris',comment:'10e du concours 2025 du Syndicat des boulangers du Grand Paris.',source:'Concours des boulangers du Grand Paris',sourceUrl:'https://www.lebonbon.fr/paris/actu/meilleurs-flans-paris-2025/',appareil:''},
+  {boulangerie:'Graine de Vanille',ville:'Marseille',quartier:'Marseille 6e',adresse:'94 boulevard Vauban, 13006 Marseille',comment:'2e du concours du meilleur flan de Marseille 2025 et prix du public.',source:'Concours du meilleur flan de Marseille',sourceUrl:'https://presseagence.fr/marseille-le-palmares-du-1er-concours-de-flans/',appareil:''},
+  {boulangerie:'Les Bonnes Graines',ville:'Marseille',quartier:'Marseille 8e',adresse:'5 avenue de Hambourg, 13008 Marseille',comment:'3e du concours du meilleur flan de Marseille 2025.',source:'Concours du meilleur flan de Marseille',sourceUrl:'https://presseagence.fr/marseille-le-palmares-du-1er-concours-de-flans/',appareil:''},
+  {boulangerie:'Au Contraire',ville:'Marseille',quartier:'Marseille 6e',adresse:'10 boulevard Paul-Doumer, 13006 Marseille',comment:'Pâtisserie sélectionnée par Gault&Millau, qui cite son flan vanille.',source:'Gault&Millau',sourceUrl:'https://fr.gaultmillau.com/fr/artisans/au-contraire',appareil:''}
+];
+async function seedMore(){
+  const btn=document.getElementById('seed2-btn');
+  const key=(b,v)=>(b+'|'+v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9|]/g,'');
+  const have=new Set(allFlans.map(f=>key(f.boulangerie||'',f.ville||'')));
+  const todo=SELECTION_2.filter(f=>!have.has(key(f.boulangerie,f.ville)));
+  if(!todo.length){btn.textContent='Déjà ajoutées';return;}
+  if(!confirm(`Ajouter ${todo.length} adresses sourcées (rien n'est supprimé) ?`)) return;
+  btn.disabled=true; btn.textContent='Ajout…';
+  const now=Date.now(); const b=db.batch(); let placed=0;
+  for(const [i,f] of todo.entries()){
+    const pos=await geocode(f.adresse); if(pos) placed++;
+    b.set(db.collection('flans').doc(),Object.assign({nom:'Flan pâtissier',prix:'',pate:''},f,pos||{},{likes:0,reported:false,approved:true,beenCount:0,ts:now-i*60000,date:new Date().toISOString().slice(0,10)}));
+  }
+  await b.commit();
+  btn.textContent='Terminé';
+  alert(`${todo.length} flans ajoutés (${placed} placés sur la carte).`);
+}
+
 async function seedSelection(){
   const btn=document.getElementById('seed-btn');
   const n=allFlans.length;

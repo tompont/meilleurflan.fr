@@ -100,9 +100,31 @@ const ICO_SHOP = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" st
 const ICO_PIN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
 const ICO_FLAN = '<svg width="18" height="18" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 22 L35 17 L35 28 L5 33 Z" fill="#FFE3A3"/><path d="M5 22 L21 11 Q31 11 35 17 Z" fill="#D9772A"/></svg>';
 
+const WIKI = (() => { try { return JSON.parse(localStorage.getItem('mf-wiki') || '{}'); } catch (e) { return {}; } })();
+const wikiAsked = {};
+function wikiPhoto(ville) {
+  const k = norm(ville);
+  if (k in WIKI) return WIKI[k];
+  if (!wikiAsked[k]) {
+    wikiAsked[k] = true;
+    fetch(`https://fr.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(ville.trim())}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        const src = j && j.thumbnail && j.thumbnail.source;
+        WIKI[k] = src && /\.jpe?g$/i.test(src) ? src : '';
+        try { localStorage.setItem('mf-wiki', JSON.stringify(WIKI)); } catch (e) {}
+        if (WIKI[k]) render();
+      })
+      .catch(() => {});
+  }
+  return '';
+}
 function cityPhoto(ville, w, h) {
+  if (!ville) return '';
   const id = CITY_PHOTOS[norm(ville)];
-  return id ? `https://images.unsplash.com/${id}?w=${w}&h=${h}&fit=crop&auto=format&q=70` : '';
+  if (id) return `https://images.unsplash.com/${id}?w=${w}&h=${h}&fit=crop&auto=format&q=70`;
+  const wk = wikiPhoto(ville);
+  return wk ? wk.replace(/\/(\d+)px-/, `/${Math.min(1280, Math.max(320, w))}px-`) : '';
 }
 function imgUrl(url, w, h) {
   if (!url) return '';
@@ -238,9 +260,31 @@ const goUrl = (f) => (typeof f.lat === 'number'
 function render() {
   renderHero();
   renderChips();
+  renderRecent();
   renderCities();
   renderToolbar();
   if (S.view === 'list') renderList(); else renderMap();
+}
+
+function ago(ts) {
+  const d = Math.floor((Date.now() - ts) / 86400000);
+  if (d <= 0) return 'aujourd\'hui';
+  if (d === 1) return 'hier';
+  if (d < 7) return `il y a ${d} jours`;
+  if (d < 14) return 'la semaine dernière';
+  if (d < 60) return `il y a ${Math.floor(d / 7)} semaines`;
+  return `il y a ${Math.floor(d / 30)} mois`;
+}
+function renderRecent() {
+  const box = $('#recent');
+  if (!box) return;
+  const list = visible().filter((f) => f.ts).sort((a, b) => b.ts - a.ts).slice(0, 6);
+  box.hidden = !S.loaded || list.length < 2;
+  $('#recent-list').innerHTML = list.map((f) => `
+    <button type="button" class="recent-item" data-open="${esc(f.id)}">
+      <span class="recent-dot" style="background:${tintOf(f.ville).bg}"></span>
+      <span class="recent-main"><strong>${esc(f.boulangerie)}</strong><span>${esc(f.ville)} · ${ago(f.ts)}</span></span>
+    </button>`).join('');
 }
 
 const TINTS = [
@@ -752,6 +796,7 @@ function renderSheet(f) {
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
       ${rank > 0 ? `<span class="sheet-rank">N°${rank} à ${esc(f.ville)}</span>` : ''}
+      ${photosOn() ? `<button type="button" class="sheet-addphoto" data-photo="${esc(f.id)}">${ICO_CAM}<span>${f.photo ? 'Ajouter ma photo' : 'Ajouter la première photo'}</span></button>` : ''}
     </div>
     <div class="sheet-body">
       <h2 class="mf-display sheet-title" id="sheet-title">${esc(f.boulangerie)}</h2>
@@ -770,7 +815,7 @@ function renderSheet(f) {
         <button type="button" class="mf-btn mf-btn--ghost mf-btn--lg" data-share="${esc(f.id)}">Partager</button>
       </div>
       <div class="sheet-links">
-        ${photosOn() ? `<button type="button" data-photo="${esc(f.id)}">${f.photo ? 'Ajouter ma photo' : 'Pas encore de photo · Ajoute la tienne'}</button>` : '<span></span>'}
+        <span></span>
         <button type="button" data-report="${esc(f.id)}">Signaler une erreur</button>
       </div>
     </div>`;
