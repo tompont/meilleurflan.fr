@@ -123,10 +123,11 @@ function wikiPhoto(ville) {
 function cityPhoto(ville, w, h) {
   if (!ville) return '';
   const id = CITY_PHOTOS[norm(ville)];
-  if (id && id.startsWith('commons:')) return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(id.slice(8))}?width=${Math.min(1280, Math.max(320, w))}`;
+  const bw = [330, 500, 960, 1280].find((b) => b >= w) || 1280;
+  if (id && id.startsWith('commons:')) return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(id.slice(8))}?width=${bw}`;
   if (id) return `https://images.unsplash.com/${id}?w=${w}&h=${h}&fit=crop&auto=format&q=70`;
   const wk = wikiPhoto(ville);
-  return wk ? wk.replace(/\/(\d+)px-/, `/${Math.min(1280, Math.max(320, w))}px-`) : '';
+  return wk ? wk.replace(/\/(\d+)px-/, `/${bw}px-`) : '';
 }
 function imgUrl(url, w, h) {
   if (!url) return '';
