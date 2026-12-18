@@ -51,6 +51,7 @@ const FRANCE = [46.6, 2.3];
 const CITY_PHOTOS = {
   lyon: 'photo-1602087594298-706ccc894bfd',
   caen: 'photo-1753435327457-e40386c4cb80',
+  dax: "commons:Dax (Landes) - rives de l'Adour 12.jpg",
   paris: 'photo-1547566420-c0036b49cb8d',
   bordeaux: 'photo-1536005566535-fc9a7a68f4c1',
   marseille: 'photo-1566838217578-1903568a76d9',
@@ -93,7 +94,7 @@ const hashNum = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.c
 
 const FLAN_IMG = '/assets/flan-carre.jpg';
 const ICO_CAM = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-const PHOTO_TODO = `<div class="mf-photo-todo">${ICO_CAM}<span>Photo à venir</span></div>`;
+const PHOTO_TODO = `<div class="mf-photo-todo">${ICO_CAM}</div>`;
 const HEART = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9.5C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 7C19.5 16.4 12 21 12 21z"/></svg>';
 const ICO_GO = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z"/></svg>';
 const ICO_SHOP = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16l-1 10H5z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
@@ -111,7 +112,7 @@ function wikiPhoto(ville) {
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         const src = j && j.thumbnail && j.thumbnail.source;
-        WIKI[k] = src && /\.jpe?g$/i.test(src) ? src : '';
+        WIKI[k] = src && /\.jpe?g/i.test(src) && !/\.(svg|png|gif)/i.test(src) ? src : '';
         try { localStorage.setItem('mf-wiki', JSON.stringify(WIKI)); } catch (e) {}
         if (WIKI[k]) render();
       })
@@ -122,6 +123,7 @@ function wikiPhoto(ville) {
 function cityPhoto(ville, w, h) {
   if (!ville) return '';
   const id = CITY_PHOTOS[norm(ville)];
+  if (id && id.startsWith('commons:')) return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(id.slice(8))}?width=${Math.min(1280, Math.max(320, w))}`;
   if (id) return `https://images.unsplash.com/${id}?w=${w}&h=${h}&fit=crop&auto=format&q=70`;
   const wk = wikiPhoto(ville);
   return wk ? wk.replace(/\/(\d+)px-/, `/${Math.min(1280, Math.max(320, w))}px-`) : '';
@@ -267,7 +269,8 @@ function render() {
 }
 
 function ago(ts) {
-  const d = Math.floor((Date.now() - ts) / 86400000);
+  const day = (t) => { const x = new Date(t); x.setHours(0, 0, 0, 0); return x.getTime(); };
+  const d = Math.round((day(Date.now()) - day(ts)) / 86400000);
   if (d <= 0) return 'aujourd\'hui';
   if (d === 1) return 'hier';
   if (d < 7) return `il y a ${d} jours`;
