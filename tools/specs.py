@@ -74,6 +74,16 @@ PATE_FAQ = [
       "Oui, s'il est encore chaud : remettez-le 10 à 15 minutes en bas du four, la surface protégée par du papier aluminium si elle colore trop. Froid, le rattrapage est plus incertain. Pour vérifier l'appareil, voyez <a href=\"/savoir-si-flan-cuit\">comment savoir si un flan est cuit</a>."),
 ]
 
+LIQUIDE_FAQ = [
+    q('Pourquoi mon flan pâtissier reste liquide ?',
+      "Le plus souvent, la crème n'a pas assez bouilli sur le feu : l'amidon n'a pas fini d'épaissir et l'amylase des jaunes d'œuf peut le liquéfier. L'autre cause fréquente est un flan coupé avant 4 heures de repos au froid."),
+    q('Combien de temps faire bouillir la crème d\'un flan ?',
+      "Environ 1 minute 30 à ébullition franche, en fouettant sans arrêt, une fois que la crème a épaissi. C'est la durée retenue par l'INBP pour la crème pâtissière."),
+    q('Peut-on recuire un flan trop liquide ?',
+      "Oui, s'il est encore chaud : remettez-le en bas du four et vérifiez toutes les 5 minutes. Une fois refroidi, le rattrapage est difficile et risque de dessécher la pâte.",
+      "Oui, s'il est encore chaud : remettez-le en bas du four et vérifiez toutes les 5 minutes. Une fois refroidi, le rattrapage est difficile et risque de dessécher la pâte. Pour repérer le bon moment, voyez <a href=\"/savoir-si-flan-cuit\">comment savoir si un flan est cuit</a>."),
+]
+
 SITE_FAQ = [
     q('Comment fonctionne le classement de MeilleurFlan.fr ?',
       "Le classement est participatif : chaque visiteur peut voter pour les flans qu'il a aimés. Dans chaque ville, les flans sont classés par nombre de votes. On peut aussi trier par distance ou par prix.",
@@ -126,6 +136,7 @@ GUIDES_LIST = """  <h2 id="guides">Tous les guides</h2>
     <li><a href="/flan-far-clafoutis-difference">Flan, far breton, clafoutis, crème caramel : les différences</a></li>
     <li><a href="/savoir-si-flan-cuit">Comment savoir si un flan est cuit ?</a></li>
     <li><a href="/flan-pate-pas-cuite">Pâte du flan pas cuite en dessous : que faire ?</a></li>
+    <li><a href="/flan-trop-liquide">Flan trop liquide ou qui ne prend pas : que faire ?</a></li>
     <li><a href="/difference-flan-flan-patissier">Flan ou flan pâtissier ?</a></li>
     <li><a href="/guide-flan-patissier">Reconnaître un bon flan pâtissier</a></li>
     <li><a href="/stickers">Stickers flan : In Flan We Trust et flan à paillettes</a></li>
@@ -159,6 +170,7 @@ RECIPE_LD = {
 SPECS = {
     'meilleur-flan-lyon': dict(
         slug='meilleur-flan-lyon',
+        published='2026-12-03',
         title='Meilleur flan de Lyon : les adresses à connaître (2026)',
         description="Bouillet à la Croix-Rousse, Alma rue Bugeaud, le Flanboyant… Les meilleures adresses de flan pâtissier à Lyon, repérées par les guides et la presse.",
         headline='Où manger le meilleur flan pâtissier à Lyon ?',
@@ -167,6 +179,7 @@ SPECS = {
     ),
     'meilleur-flan-paris': dict(
         slug='meilleur-flan-paris',
+        published='2026-12-03',
         title='Meilleur flan de Paris : adresses et palmarès (2026)',
         description="Utopie, Kopain, Mille & Un et le palmarès des boulangers du Grand Paris : où manger le meilleur flan parisien.",
         headline='Où manger le meilleur flan à Paris ?',
@@ -184,6 +197,7 @@ SPECS = {
     ),
     'recette-flan-patissier': dict(
         slug='recette-flan-patissier',
+        published='2026-12-03',
         title='Recette du flan pâtissier : la méthode pas à pas',
         description="La recette du flan pâtissier maison : ingrédients, crème épaissie sur le feu, cuisson, repos et les erreurs à éviter pour un flan crémeux.",
         headline='Recette du flan pâtissier : la méthode pas à pas',
@@ -193,6 +207,7 @@ SPECS = {
     ),
     'conservation-flan': dict(
         slug='conservation-flan',
+        published='2026-12-03',
         title='Combien de temps se conserve un flan pâtissier ?',
         description="Au réfrigérateur, hors du frigo ou au congélateur : combien de temps garder un flan pâtissier et comment le conserver sans abîmer sa texture.",
         headline='Combien de temps se conserve un flan pâtissier ?',
@@ -201,6 +216,7 @@ SPECS = {
     ),
     'flan-far-clafoutis-difference': dict(
         slug='flan-far-clafoutis-difference',
+        published='2026-12-03',
         title='Flan, far, clafoutis, crème caramel : les différences',
         description="Pâte, farine, amidon, cuisson : ce qui distingue vraiment le flan pâtissier, le far breton, le clafoutis et la crème caramel.",
         headline='Flan, far breton, clafoutis, crème caramel : quelles différences ?',
@@ -215,6 +231,15 @@ SPECS = {
         h1='Pâte du flan pas cuite en dessous : que faire ?',
         published='2026-12-08',
         faq=PATE_FAQ,
+    ),
+    'flan-trop-liquide': dict(
+        slug='flan-trop-liquide',
+        title='Flan trop liquide ou qui ne prend pas : que faire ?',
+        description="Flan liquide ? La crème doit bouillir 1 min 30 sur le feu, avec 80 à 100 g de fécule par litre, puis reposer 4 h au froid. Causes et solutions.",
+        headline='Flan trop liquide ou qui ne prend pas : causes et solutions',
+        h1='Flan trop liquide ou qui ne prend pas : que faire ?',
+        published='2026-12-22',
+        faq=LIQUIDE_FAQ,
     ),
     'faq': dict(
         slug='faq',
