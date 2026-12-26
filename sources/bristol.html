@@ -1,0 +1,45 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+@font-face{font-family:PM;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:CV;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+@font-face{font-family:YS;src:url(node_modules/@fontsource/young-serif/files/young-serif-latin-400-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1000px;height:1500px;position:relative;overflow:hidden}
+svg{position:absolute;inset:0;width:1000px;height:1500px;pointer-events:none}
+
+body{background:#D9CBB4;background-image:radial-gradient(rgba(90,60,30,.08) 1px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.08) 50%,transparent 50%);background-size:6px 6px,3px 3px}
+.title{position:absolute;left:60px;top:60px;width:880px;font-family:PM;font-size:88px;line-height:1.04;color:#1F1E1C;transform:rotate(-1.5deg)}
+.hl{position:relative;display:inline-block;z-index:0}
+.hl::before{content:"";position:absolute;left:-12px;right:-16px;top:46%;height:52%;background:#F2A5B8;opacity:.85;z-index:-1;transform:rotate(-1.5deg) skewX(-8deg);border-radius:6px 14px 8px 18px}
+.card{position:absolute;left:55px;top:600px;width:890px;height:620px;background:#FFFEFA;transform:rotate(-2deg);box-shadow:0 2px 3px rgba(0,0,0,.15),0 30px 40px -20px rgba(0,0,0,.45);
+ background-image:linear-gradient(transparent 118px,#E07A7A 118px,#E07A7A 121px,transparent 121px),repeating-linear-gradient(transparent 0 73px,#A9C3E0 73px 75px);background-position:0 0,0 46px}
+.card .h{position:absolute;left:46px;top:40px;font-family:CV;font-weight:700;font-size:54px;color:#1D3F8F}
+.card ol{position:absolute;left:46px;top:136px;width:800px;list-style:none;padding:0;font-family:CV;font-weight:700;font-size:47px;line-height:75px;color:#1D3F8F}
+.card b{color:#C2410C;margin-right:14px}
+.card small{font-size:36px;color:#5a6b90}
+.ring{position:absolute;left:70px;top:1170px;width:230px;height:230px;border-radius:50%;border:14px solid rgba(140,90,40,.16);box-shadow:inset 0 0 0 4px rgba(140,90,40,.08);transform:rotate(20deg)}
+.photo{position:absolute;left:480px;top:280px;width:440px;background:#fff;padding:14px 14px 14px;transform:rotate(5deg);box-shadow:0 2px 3px rgba(0,0,0,.15),0 20px 30px -16px rgba(0,0,0,.45)}
+.photo img{display:block;width:412px;height:300px;object-fit:cover;object-position:45% 50%}
+.clip{position:absolute;left:520px;top:250px;width:50px;height:130px;border:6px solid #9AA3AD;border-radius:25px;transform:rotate(5deg);z-index:3}
+.clip::after{content:"";position:absolute;left:8px;top:22px;width:22px;height:82px;border:5px solid #9AA3AD;border-radius:12px;border-bottom:none}
+.note{position:absolute;font-family:CV;font-weight:700;color:#C2410C;line-height:.98}
+.n1{left:60px;top:330px;font-size:52px;width:380px;transform:rotate(-4deg)}
+svg path{fill:none;stroke:#C2410C;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.foot{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-family:CV;font-weight:700;font-size:44px;color:#1F1E1C}
+.foot u{text-decoration:none;background:linear-gradient(transparent 62%,#F2A5B8 62%,#F2A5B8 92%,transparent 92%)}
+</style></head><body>
+<div class="title">les 5 signes que ton flan est <span class="hl">cuit</span></div>
+<div class="note n1">sors-le quand le centre tremble encore : il finit de prendre au frigo</div>
+<svg viewBox="0 0 1000 1500"><path d="M280 520 C 330 560, 400 560, 470 500"/><path d="M470 500 l -30 6 M470 500 l -6 30"/></svg>
+<div class="photo"><img src="flan.jpg" alt=""></div><div class="clip"></div>
+<div class="card"><div class="h">flan cuit, check :</div>
+<ol>
+<li><b>1</b>bords pris, centre qui tremble comme une gelée</li>
+<li><b>2</b>lame à mi-chemin bord/centre : presque propre</li>
+<li><b>3</b>surface dorée, avec des taches brunes</li>
+<li><b>4</b>pâte dorée et sèche, sans zone blanche</li>
+<li><b>5</b>80 à 85 °C à cœur <small>(flan aux œufs)</small></li>
+<li><b>+</b>4 h de frigo avant de le couper</li>
+</ol></div>
+<div class="ring"></div>
+<div class="foot">trop cuit ou pas assez ? les symptômes sur <u>meilleurflan.fr</u></div>
+</body></html>
