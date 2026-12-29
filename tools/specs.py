@@ -12,7 +12,7 @@ LYON_FAQ = [
     q('Où manger le meilleur flan de Lyon ?',
       "Parmi les adresses les plus citées : la pâtisserie Sébastien Bouillet à la Croix-Rousse, Alma par Marvin Brandao rue Bugeaud (Lyon 6e) et le Flanboyant, bar à flan de la rue Lanterne (Lyon 1er). Le classement de MeilleurFlan.fr permet de voir celles que les amateurs préfèrent."),
     q('Existe-t-il un concours du meilleur flan à Lyon ?',
-      "Oui. Un concours consacré au flan pâtissier a lieu chaque printemps à Lyon depuis 2023, porté par le chef Fabrice Bonnot et la radio Scoop. L'édition 2025 s'est tenue place Antonin-Poncet les 26 et 27 avril."),
+      "Oui. Le Concours du meilleur flan pâtissier de France a lieu chaque printemps à Lyon depuis 2023, porté par le chef Fabrice Bonnot. L'édition 2026 s'est tenue place Bellecour les 18 et 19 avril : Julien Koren, chef pâtissier de Léon de Lyon, a gagné en flan traditionnel."),
     q('Combien coûte une part de flan à Lyon ?',
       "Le prix varie selon les adresses : une part de flan de boulangerie coûte généralement quelques euros, et un flan de chef un peu plus. Les prix renseignés par la communauté sont visibles dans le classement de MeilleurFlan.fr."),
 ]
@@ -28,11 +28,21 @@ MARSEILLE_FAQ = [
 
 PARIS_FAQ = [
     q('Où manger le meilleur flan de Paris ?',
-      "Les guides citent souvent Utopie (11e), Kopain (10e), Mille & Un (6e) et La Goutte d'Or (18e). Le concours 2025 des boulangers du Grand Paris a, lui, récompensé À Deux Mains à Suresnes, puis Bakery 8 Bopain comme première adresse parisienne."),
+      "Les guides citent souvent Utopie (11e), Kopain (10e), Mille & Un (6e) et La Goutte d'Or (18e). Le concours 2026 des boulangers du Grand Paris a, lui, classé Sweet Lab (Courbevoie) premier, et la Maison Delmontel (rue des Martyrs, 9e) première adresse parisienne."),
     q('Pourquoi parle-t-on de flan parisien ?',
       "« Flan parisien » est le surnom courant du flan pâtissier de boulangerie, sur pâte feuilletée ou brisée, que l'on trouve dans la plupart des boulangeries de la capitale."),
     q('Qui organise le concours du meilleur flan de Paris ?',
-      "Le Syndicat des boulangers du Grand Paris organise un concours du meilleur flan pour les boulangeries d'Île-de-France. L'édition 2025 s'est tenue le 6 juin 2025."),
+      "Le Syndicat des boulangers du Grand Paris organise un concours du meilleur flan pour les boulangeries d'Île-de-France. L'édition 2026, rebaptisée concours du meilleur flan du Grand Paris, s'est tenue le 9 juin 2026."),
+]
+
+TOULOUSE_FAQ = [
+    q('Où manger le meilleur flan de Toulouse ?',
+      "Parmi les adresses les plus citées : Georgette (62 avenue Antoine-de-Saint-Exupéry), dont le flan vanille a gagné le concours du meilleur flan de Haute-Garonne en 2024, Flan Flan, bar à flans du 60 rue des Tourneurs, et Sandyan, rue d'Alsace-Lorraine."),
+    q('Existe-t-il un bar à flans à Toulouse ?',
+      "Oui. Flan Flan, 60 rue des Tourneurs, a ouvert au printemps 2026. Autour d'un flan vanille, la carte propose des flans au praliné (pistache, cacahuète, noisette), un flan liégeois au café et des recettes éphémères."),
+    q('Combien coûte un flan à Toulouse ?',
+      "Cela dépend des adresses. Chez Flan Flan, Le Bonbon annonçait à l'ouverture des parts à partir de 5,50 € pour la vanille et 6,50 € pour les autres parfums. Les prix renseignés par la communauté sont visibles dans le classement de MeilleurFlan.fr.",
+      "Cela dépend des adresses. Chez Flan Flan, Le Bonbon annonçait à l'ouverture des parts à partir de 5,50 € pour la vanille et 6,50 € pour les autres parfums. Les prix renseignés par la communauté sont visibles dans <a href=\"/?ville=Toulouse\">le classement de Toulouse</a>."),
 ]
 
 RECETTE_FAQ = [
@@ -131,6 +141,7 @@ GUIDES_LIST = """  <h2 id="guides">Tous les guides</h2>
     <li><a href="/meilleur-flan-lyon">Les meilleurs flans de Lyon</a></li>
     <li><a href="/meilleur-flan-paris">Les meilleurs flans de Paris</a></li>
     <li><a href="/meilleur-flan-marseille">Les meilleurs flans de Marseille</a></li>
+    <li><a href="/meilleur-flan-toulouse">Les meilleurs flans de Toulouse</a></li>
     <li><a href="/recette-flan-patissier">Recette du flan pâtissier</a></li>
     <li><a href="/conservation-flan">Combien de temps se conserve un flan ?</a></li>
     <li><a href="/flan-far-clafoutis-difference">Flan, far breton, clafoutis, crème caramel : les différences</a></li>
@@ -194,6 +205,15 @@ SPECS = {
         h1='Où manger le meilleur flan à Marseille ?',
         published='2026-12-15',
         faq=MARSEILLE_FAQ,
+    ),
+    'meilleur-flan-toulouse': dict(
+        slug='meilleur-flan-toulouse',
+        title='Meilleur flan de Toulouse : les adresses (2026)',
+        description="Georgette, lauréat du meilleur flan de Haute-Garonne, Flan Flan, bar à flans rue des Tourneurs, et Sandyan : où manger le meilleur flan à Toulouse.",
+        headline='Où manger le meilleur flan à Toulouse ?',
+        h1='Où manger le meilleur flan à Toulouse ?',
+        published='2026-12-29',
+        faq=TOULOUSE_FAQ,
     ),
     'recette-flan-patissier': dict(
         slug='recette-flan-patissier',
