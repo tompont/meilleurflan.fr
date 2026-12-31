@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:PM;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:CV;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1000px;height:1500px;position:relative;overflow:hidden;background:#8a6a48;
+ background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 3px,transparent 3px 11px),linear-gradient(135deg,#9b7a55,#7a5a3b)}
+.board{position:absolute;left:40px;top:40px;right:40px;bottom:40px;border-radius:6px;
+ background:radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.07),transparent 55%),radial-gradient(ellipse at 75% 80%,rgba(255,255,255,.05),transparent 50%),#2b2f2c;
+ box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),inset 0 0 60px rgba(0,0,0,.55)}
+.chalk{color:#F4F1E8;text-shadow:0 0 1px rgba(244,241,232,.8),1px 1px 0 rgba(244,241,232,.18)}
+.title{position:absolute;left:90px;top:95px;width:820px;font-family:PM;font-size:86px;line-height:1.05;transform:rotate(-1.5deg)}
+.title em{font-style:normal;color:#F5C451}
+.sub{position:absolute;left:96px;top:300px;font-family:CV;font-weight:700;font-size:44px;color:#cfd3cc;transform:rotate(-1deg)}
+.item{position:absolute;left:100px;width:800px;font-family:CV;font-weight:700;line-height:1}
+.item .q{font-size:40px;color:#F5C451;letter-spacing:.5px}
+.item .n{font-size:62px;margin-top:4px}
+.item .d{font-size:42px;color:#d6d8d2;margin-top:6px}
+.i1{top:390px;transform:rotate(-1deg)}
+.i2{top:600px;transform:rotate(.8deg)}
+.i3{top:810px;transform:rotate(-.6deg)}
+.photo{position:absolute;right:70px;top:1010px;width:330px;background:#fff;padding:14px 14px 46px;transform:rotate(6deg);box-shadow:0 18px 30px -12px rgba(0,0,0,.6)}
+.photo img{display:block;width:302px;height:240px;object-fit:cover;object-position:45% 50%}
+.photo .cap{position:absolute;left:18px;bottom:6px;font-family:CV;font-weight:700;font-size:32px;color:#5a544a}
+.mag{position:absolute;right:220px;top:995px;width:34px;height:34px;border-radius:50%;background:#C2410C;box-shadow:0 3px 5px rgba(0,0,0,.5)}
+.foot{position:absolute;left:100px;top:1110px;width:480px;font-family:CV;font-weight:700;font-size:46px;line-height:1.1;transform:rotate(-2deg)}
+.foot u{text-decoration:none;border-bottom:3px solid #F5C451}
+.url{position:absolute;left:100px;bottom:110px;font-family:CV;font-weight:700;font-size:38px;color:#cfd3cc}
+svg{position:absolute;inset:0;width:1000px;height:1500px;pointer-events:none}
+svg path{fill:none;stroke:#F4F1E8;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+</style></head><body>
+<div class="board"></div>
+<div class="title chalk">où manger un bon <em>flan à Lyon</em>&nbsp;?</div>
+<div class="sub">3 adresses repérées, quartier par quartier</div>
+<div class="item i1 chalk"><div class="q">Croix-Rousse</div><div class="n">Sébastien Bouillet</div><div class="d">un flan sans œufs, riche en crème</div></div>
+<div class="item i2 chalk"><div class="q">Brotteaux</div><div class="n">Alma, rue Bugeaud</div><div class="d">le flan vanille, cité par Gault&amp;Millau</div></div>
+<div class="item i3 chalk"><div class="q">les pentes</div><div class="n">Le Flanboyant</div><div class="d">une trentaine de parfums à comparer</div></div>
+<div class="photo"><img src="flan.jpg" alt=""><div class="cap">à goûter !</div></div>
+<div class="mag"></div>
+<div class="foot chalk">et toi, c'est lequel ton préféré&nbsp;? <u>vote au classement</u></div>
+<svg viewBox="0 0 1000 1500">
+  <path d="M100 370 C 300 360, 600 365, 900 355"/>
+</svg>
+<div class="url chalk">meilleurflan.fr</div>
+</body></html>
