@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:PM;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:CV;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1000px;height:1500px;position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 30% 20%,#FFFFFF 0%,#F1EFEA 55%,#E4E1DA 100%)}
+body::after{content:"";position:absolute;right:46px;top:0;width:26px;height:1500px;background:linear-gradient(90deg,#d9d6cf,#f7f6f2 40%,#cfccc4);box-shadow:-2px 0 6px rgba(0,0,0,.08)}
+.title{position:absolute;left:60px;top:60px;width:880px;white-space:nowrap;font-family:PM;font-size:72px;line-height:1.1;color:#1F1E1C;transform:rotate(-1.5deg)}
+.hl{position:relative;display:inline-block;z-index:0}
+.hl::before{content:"";position:absolute;left:-12px;right:-16px;top:48%;height:50%;background:#F5C451;opacity:.85;z-index:-1;transform:rotate(-1.5deg) skewX(-8deg);border-radius:6px 14px 8px 18px}
+.sub{position:absolute;left:66px;top:250px;font-family:CV;font-weight:700;font-size:44px;color:#5a544a;transform:rotate(-1deg)}
+.pi{position:absolute;width:390px;height:300px;padding:34px 30px 24px;font-family:CV;font-weight:700;color:#2b2824;
+ box-shadow:0 1px 1px rgba(0,0,0,.08),0 18px 24px -14px rgba(0,0,0,.35);}
+.pi::before{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:rgba(0,0,0,.035)}
+.pi b{display:block;font-family:PM;font-weight:400;font-size:46px;line-height:1;margin-bottom:6px}
+.pi i{display:block;font-style:normal;font-size:34px;color:#6b6358;margin-bottom:10px}
+.pi span{display:block;font-size:40px;line-height:1.02}
+.y{background:#FFE27A}.p{background:#FFB8C6}.b{background:#A9DDF3}.g{background:#C8EBA0}
+.a{left:62px;top:360px;transform:rotate(-3deg)}
+.c{left:500px;top:370px;transform:rotate(2.5deg)}
+.d{left:78px;top:705px;transform:rotate(2deg)}
+.e{left:510px;top:715px;transform:rotate(-2deg)}
+.photo{position:absolute;left:530px;top:1085px;width:380px;background:#fff;padding:14px 14px 50px;transform:rotate(4deg);box-shadow:0 18px 30px -14px rgba(0,0,0,.4)}
+.photo img{display:block;width:352px;height:250px;object-fit:cover;object-position:45% 55%}
+.photo .cap{position:absolute;left:20px;bottom:8px;font-family:CV;font-weight:700;font-size:34px;color:#5a544a}
+.mag{position:absolute;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a65,#C2410C 70%);box-shadow:0 4px 6px rgba(0,0,0,.3)}
+.m1{left:700px;top:1068px}
+.note{position:absolute;left:70px;top:1080px;width:430px;font-family:CV;font-weight:700;font-size:44px;line-height:1.05;color:#C2410C;transform:rotate(-2deg)}
+.note u{text-decoration:none;background:linear-gradient(transparent 62%,#F5C451 62%,#F5C451 92%,transparent 92%);color:#1F1E1C}
+.foot{position:absolute;left:70px;top:1330px;width:420px;line-height:1.05;transform:rotate(-2deg);font-family:CV;font-weight:700;font-size:38px;color:#5a544a}
+svg{position:absolute;inset:0;width:1000px;height:1500px;pointer-events:none}
+svg path{fill:none;stroke:#C2410C;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<div class="title">où manger le meilleur<br><span class="hl">flan à Paris&nbsp;?</span></div>
+<div class="sub">mes post-it pour la prochaine balade</div>
+<div class="pi y a"><b>Utopie</b><i>11e, rue J.-P.-Timbaud</i><span>flan coco, pâte façon croissant, compotée de mangue</span></div>
+<div class="pi p c"><b>Kopain</b><i>10e, fg Poissonnière</i><span>rustique, très crémeux, parfumé au rhum</span></div>
+<div class="pi b d"><b>Mille &amp; Un</b><i>6e, rue Saint-Placide</i><span>très crémeux, vanille Bourbon, feuilletage caramélisé</span></div>
+<div class="pi g e"><b>La Goutte d'Or</b><i>18e, rue Marcadet</i><span>lacté et fondant, servi à température ambiante</span></div>
+<div class="note">1re adresse parisienne au concours des boulangers 2025 : <u>Bakery 8 Bopain</u> (11e)</div>
+<div class="photo"><img src="flan.jpg" alt=""><div class="cap">à tester ce week-end</div></div>
+<div class="mag m1"></div>
+<div class="foot">et toi, c'est lequel ton préféré&nbsp;? vote sur meilleurflan.fr</div>
+</body></html>
